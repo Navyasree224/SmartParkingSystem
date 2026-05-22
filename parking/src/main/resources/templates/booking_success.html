@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Booking Success</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #56ab2f, #a8e063);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 30px;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+}
+
+/* Success icon */
+.checkmark {
+    font-size: 50px;
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+/* Title */
+h2 {
+    color: #333;
+}
+
+/* Details */
+p {
+    margin: 6px 0;
+    color: #555;
+}
+
+/* Amount */
+.amount {
+    font-size: 20px;
+    font-weight: bold;
+    color: #28a745;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    color: white;
+    background: #007bff;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: black;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="checkmark">✔</div>
+
+<h2>Booking Confirmed!</h2>
+
+<p th:text="${message}"></p>
+
+<hr>
+
+<p><b>Vehicle:</b> <span th:text="${vehicleNumber}"></span></p>
+<p><b>Date:</b> <span th:text="${date}"></span></p>
+<p><b>Time:</b> 
+    <span th:text="${inTime}"></span> - 
+    <span th:text="${outTime}"></span>
+</p>
+
+<p class="amount">
+    💰 Paid: ₹ <span th:text="${amount}"></span>
+</p>
+
+<br>
+
+<a href="/user/slots" class="btn">🏠 Back to Slots</a>
+<a href="/user/history" class="btn">📜 View History</a>
+
+</div>
+
+</body>
+</html>

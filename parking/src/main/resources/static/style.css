@@ -1,0 +1,39 @@
+body {
+    background-color: #f0f8ff; /* light blue background */
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.slot-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.slot {
+    width: 100px;
+    height: 100px;
+    background-color: #90ee90; /* green = free */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px #aaa;
+    transition: transform 0.2s;
+}
+
+.slot.occupied {
+    background-color: #ff6b6b; /* red = occupied */
+}
+
+.slot:hover {
+    transform: scale(1.1);
+}

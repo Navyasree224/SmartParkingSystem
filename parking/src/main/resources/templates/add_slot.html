@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Parking Slot</title>
+</head>
+<body>
+
+<h2>Add Parking Slot</h2>
+
+<form action="/admin/add" method="post">
+
+    Slot Number: <input type="text" name="slotNumber"/><br><br>
+
+    Location: <input type="text" name="location"/><br><br>
+
+    Available: <input type="checkbox" name="available"/><br><br>
+
+    <button type="submit">Save Slot</button>
+
+</form>
+
+</body>
+</html>

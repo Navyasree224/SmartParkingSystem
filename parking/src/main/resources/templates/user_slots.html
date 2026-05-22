@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Smart Parking Dashboard</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    margin: 0;
+}
+
+h2 {
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+/* Grid */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Card */
+.card {
+    width: 220px;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    transition: 0.3s;
+    animation: fadeIn 0.6s ease;
+}
+
+.available {
+    background: linear-gradient(135deg, #28a745, #6ddf7c);
+}
+
+.occupied {
+    background: linear-gradient(135deg, #dc3545, #ff6b6b);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* Buttons */
+button {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.book-btn {
+    background: white;
+    color: black;
+}
+
+.book-btn:hover {
+    background: black;
+    color: white;
+}
+
+.cancel-btn {
+    background: black;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: white;
+    color: black;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.links {
+    text-align: center;
+    margin: 20px;
+}
+
+.links a {
+    color: white;
+    font-size: 18px;
+    margin: 0 10px;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🚗 Smart Parking Dashboard</h2>
+
+<div class="container">
+
+<div th:each="slot : ${slots}"
+     th:class="'card ' + (${slot.available} ? 'available' : 'occupied')">
+
+    <h3 th:text="${slot.slotNumber}"></h3>
+
+    <p th:text="${slot.available ? 'Available' : 'Occupied'}"></p>
+
+    <!-- SHOW VEHICLE NUMBER -->
+    <p th:if="${!slot.available}">
+        🚘 <span th:text="${slot.vehicleNumber}"></span>
+    </p>
+
+    <!-- BOOK BUTTON -->
+    <form th:if="${slot.available}" 
+          th:action="@{/user/book/{id}(id=${slot.id})}" 
+          method="get">
+        <button class="book-btn">Book</button>
+    </form>
+
+    <!-- CANCEL BUTTON -->
+    <form th:if="${!slot.available}" 
+          th:action="@{/user/cancel/{id}(id=${slot.id})}" 
+          method="get">
+        <button class="cancel-btn">Cancel</button>
+    </form>
+
+</div>
+
+</div>
+
+<div class="links">
+    <a href="/user/history">📜 History</a> |
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+</body>
+</html>

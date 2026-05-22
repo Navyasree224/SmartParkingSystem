@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    color: black;
+    width: 220px;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 20px;
+    background: white;
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: black;
+    color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🚗 Admin Dashboard</h1>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Total Slots</h3>
+        <p th:text="${totalSlots}"></p>
+    </div>
+
+    <div class="card">
+        <h3>Available</h3>
+        <p th:text="${availableSlots}"></p>
+    </div>
+
+    <div class="card">
+        <h3>Occupied</h3>
+        <p th:text="${occupiedSlots}"></p>
+    </div>
+
+    <div class="card">
+        <h3>Revenue</h3>
+        <p>₹ <span th:text="${totalRevenue}"></span></p>
+    </div>
+
+</div>
+
+<a href="/admin/slots" class="btn">Manage Slots</a>
+<a href="/admin/bookings" class="btn">View Bookings</a>
+<a href="/logout" class="btn">Logout</a>
+
+</body>
+</html>

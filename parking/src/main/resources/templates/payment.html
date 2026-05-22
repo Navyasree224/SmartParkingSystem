@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Payment</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Amount */
+.amount {
+    font-size: 26px;
+    color: green;
+    margin: 15px 0;
+}
+
+/* Inputs */
+select, input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #28a745, #6ddf7c);
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>💳 Payment</h2>
+
+<p>Slot: <b th:text="${booking.slotNumber}"></b></p>
+
+<p class="amount">₹ <span th:text="${booking.amount}"></span></p>
+
+<!-- ✅ FORM START -->
+<form th:action="@{/user/pay}" method="post">
+
+    <!-- IMPORTANT -->
+    <input type="hidden" name="bookingId" th:value="${booking.id}" />
+
+    <label>Select Payment Method</label>
+
+    <select name="method" required>
+        <option value="">-- Select --</option>
+        <option value="UPI">UPI</option>
+        <option value="CARD">Card</option>
+        <option value="WALLET">Wallet</option>
+    </select>
+
+    <input type="text" name="details"
+           placeholder="Enter UPI / Card / Wallet ID"
+           required />
+
+    <button type="submit">Pay Now 💳</button>
+
+</form>
+<!-- ✅ FORM END -->
+
+</div>
+
+</body>
+</html>

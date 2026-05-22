@@ -1,0 +1,140 @@
+<<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Smart Parking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .stats {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        .available-count {
+            color: green;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .occupied-count {
+            color: red;
+            font-weight: bold;
+        }
+
+        .search-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            padding: 8px;
+            width: 200px;
+        }
+
+        .search-box button {
+            padding: 8px 15px;
+            margin-left: 5px;
+        }
+
+        .search-box a {
+            margin-left: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .parking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 15px;
+        }
+
+        .slot {
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        .available {
+            background-color: #28a745;
+        }
+
+        .occupied {
+            background-color: #dc3545;
+        }
+
+        .slot button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .slot button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🚗 Smart Parking System</h1>
+
+<!-- COUNTERS -->
+<div class="stats">
+    <span class="available-count">
+        Available: <span th:text="${availableCount}">0</span>
+    </span>
+
+    <span class="occupied-count">
+        Occupied: <span th:text="${occupiedCount}">0</span>
+    </span>
+</div>
+
+<!-- SEARCH BAR -->
+<div class="search-box">
+    <form method="get" action="/">
+        <input type="number"
+               name="search"
+               placeholder="Enter slot number"
+               th:value="${search}">
+
+        <button type="submit">Search</button>
+        <a href="/">Clear</a>
+    </form>
+</div>
+
+<!-- PARKING SLOTS -->
+<div class="parking-grid">
+
+    <div th:each="slot : ${slots}"
+         class="slot"
+         th:classappend="${slot.status == 'Available'} ? ' available' : ' occupied'">
+
+        <div>Slot <span th:text="${slot.id}"></span></div>
+        <div th:text="${slot.status}"></div>
+
+        <form th:action="@{/toggle/{id}(id=${slot.id})}" method="post">
+            <button type="submit">Toggle</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

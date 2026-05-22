@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Manage Parking Slots</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    color: white;
+    text-align: center;
+}
+
+/* Header */
+h2 {
+    padding: 20px;
+}
+
+/* Add Slot Form */
+.form-card {
+    background: white;
+    color: black;
+    width: 300px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Button */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #28a745;
+    color: white;
+}
+
+button:hover {
+    background: black;
+}
+
+/* Slot Cards */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    width: 220px;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    animation: fadeIn 0.6s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.available {
+    background: linear-gradient(135deg, #28a745, #6ddf7c);
+}
+
+.occupied {
+    background: linear-gradient(135deg, #dc3545, #ff6b6b);
+}
+
+/* Delete button */
+.delete-btn {
+    margin-top: 10px;
+    background: black;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: white;
+    color: black;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>🚗 Manage Parking Slots</h2>
+
+<!-- ➕ Add Slot -->
+<div class="form-card">
+
+<h3>Add New Slot</h3>
+
+<form action="/admin/add" method="post">
+
+    <input type="text" name="slotNumber" placeholder="Slot Number (A1)" required>
+
+    <input type="text" name="location" placeholder="Location" required>
+
+    <input type="hidden" name="available" value="true">
+
+    <button type="submit">Add Slot</button>
+
+</form>
+
+</div>
+
+<!-- 📦 Slots Display -->
+<div class="container">
+
+<div th:each="slot : ${slots}"
+     th:class="'card ' + (${slot.available} ? 'available' : 'occupied')">
+
+    <h3 th:text="${slot.slotNumber}"></h3>
+
+    <p><b>Location:</b> <span th:text="${slot.location}"></span></p>
+
+    <p th:text="${slot.available ? 'Available' : 'Occupied'}"></p>
+
+    <p th:if="${!slot.available}">
+        🚘 <span th:text="${slot.vehicleNumber}"></span>
+    </p>
+
+    <!-- Delete -->
+    <form th:action="@{'/admin/delete/' + ${slot.id}}" method="get">
+        <button class="delete-btn">Delete</button>
+    </form>
+
+</div>
+
+</div>
+
+<br>
+
+<a href="/admin/dashboard" style="color:white;">⬅ Back to Dashboard</a>
+
+</body>
+</html>
