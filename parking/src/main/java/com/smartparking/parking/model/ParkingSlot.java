@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 @Entity
 public class ParkingSlot {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -12,6 +13,7 @@ public class ParkingSlot {
     private String location;
     private boolean available;
     private String vehicleNumber;
+    
 
     // GETTERS & SETTERS (VERY IMPORTANT)
 

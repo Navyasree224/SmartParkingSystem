@@ -1,84 +1,335 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<title>My Booking History</title>
+<title>Booking History</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 
 <style>
-body {
-    font-family: 'Segoe UI';
-    background: linear-gradient(135deg, #8360c3, #2ebf91);
-    text-align: center;
-    margin: 0;
-    color: white;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-h2 {
-    padding: 20px;
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    min-height:100vh;
+    padding:40px 20px;
+    color:white;
 }
 
-.container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+/* Background Glow */
+body::before{
+    content:'';
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:rgba(255,255,255,0.06);
+    border-radius:50%;
+    top:-150px;
+    right:-150px;
+    filter:blur(40px);
+    z-index:-1;
 }
 
-.card {
-    background: white;
-    color: black;
-    width: 240px;
-    margin: 15px;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-    animation: fadeIn 0.6s ease;
-    transition: 0.3s;
+body::after{
+    content:'';
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    bottom:-120px;
+    left:-120px;
+    filter:blur(40px);
+    z-index:-1;
 }
 
-.card:hover {
-    transform: scale(1.05);
+/* Header */
+.header{
+    text-align:center;
+    margin-bottom:35px;
 }
 
-.amount {
-    color: green;
-    font-weight: bold;
+.header h1{
+    font-size:40px;
+    margin-bottom:10px;
 }
 
-@keyframes fadeIn {
-    from {opacity: 0; transform: translateY(20px);}
-    to {opacity: 1; transform: translateY(0);}
+.header p{
+    color:#dbeafe;
+    font-size:16px;
 }
+
+/* History Container */
+.history-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+/* Booking Card */
+.booking-card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:24px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+    transition:0.3s;
+    animation:fadeUp 0.6s ease;
+}
+
+.booking-card:hover{
+    transform:translateY(-5px);
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Top Row */
+.top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.slot{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.status{
+    padding:8px 16px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* Status Colors */
+.paid{
+    background:#22c55e;
+    color:white;
+}
+
+.pending{
+    background:#f59e0b;
+    color:white;
+}
+
+/* Details Grid */
+.details{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+
+.detail-box{
+    background:rgba(255,255,255,0.08);
+    border-radius:18px;
+    padding:16px;
+}
+
+.detail-box h4{
+    margin-bottom:8px;
+    color:#93c5fd;
+    font-size:14px;
+}
+
+.detail-box p{
+    font-size:17px;
+}
+
+/* Amount */
+.amount{
+    color:#4ade80;
+    font-weight:bold;
+    font-size:22px;
+}
+
+/* Empty History */
+.empty{
+    text-align:center;
+    padding:60px 20px;
+    background:rgba(255,255,255,0.12);
+    border-radius:24px;
+    backdrop-filter:blur(15px);
+}
+
+.empty i{
+    font-size:70px;
+    margin-bottom:20px;
+    color:#93c5fd;
+}
+
+.empty h2{
+    margin-bottom:10px;
+}
+
+/* Buttons */
+.actions{
+    text-align:center;
+    margin-top:35px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 24px;
+    border-radius:18px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    margin:10px;
+    transition:0.3s;
+}
+
+/* Dashboard Button */
+.dashboard-btn{
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+    box-shadow:0 10px 25px rgba(59,130,246,0.4);
+}
+
+.dashboard-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* Logout Button */
+.logout-btn{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    box-shadow:0 10px 25px rgba(239,68,68,0.4);
+}
+
+.logout-btn:hover{
+    transform:translateY(-3px);
+}
+
 </style>
-
 </head>
 
 <body>
 
-<h2>📜 My Booking History</h2>
+<!-- Header -->
+<div class="header">
+    <h1>📜 Booking History</h1>
+    <p>Your Smart Parking Booking Records</p>
+</div>
 
-<div class="container">
+<!-- History Container -->
+<div class="history-container">
 
-<div th:each="b : ${bookings}" class="card">
+    <!-- IF BOOKINGS EXIST -->
+    <div th:if="${#lists.size(bookings) > 0}">
 
-    <h3>Slot: <span th:text="${b.slotNumber}"></span></h3>
+        <div class="booking-card"
+             th:each="booking : ${bookings}">
 
-    <p><b>Vehicle:</b> <span th:text="${b.vehicleNumber}"></span></p>
+            <!-- Top -->
+            <div class="top-row">
 
-    <p><b>Date:</b> <span th:text="${b.date}"></span></p>
+                <div class="slot">
+                    🚗 Slot:
+                    <span th:text="${booking.slotNumber}"></span>
+                </div>
 
-    <p><b>Time:</b> 
-        <span th:text="${b.inTime}"></span> - 
-        <span th:text="${b.outTime}"></span>
-    </p>
+                <div th:class="'status ' +
+                    (${booking.paymentStatus == 'PAID'} ? 'paid' : 'pending')">
 
-    <p class="amount">₹ <span th:text="${b.amount}"></span></p>
+                    <span th:text="${booking.paymentStatus}"></span>
+
+                </div>
+
+            </div>
+
+            <!-- Details -->
+            <div class="details">
+
+                <div class="detail-box">
+                    <h4>Vehicle Number</h4>
+                    <p th:text="${booking.vehicleNumber}"></p>
+                </div>
+
+                <div class="detail-box">
+                    <h4>Date</h4>
+                    <p th:text="${booking.date}"></p>
+                </div>
+
+                <div class="detail-box">
+                    <h4>In Time</h4>
+                    <p th:text="${booking.inTime}"></p>
+                </div>
+
+                <div class="detail-box">
+                    <h4>Out Time</h4>
+                    <p th:text="${booking.outTime}"></p>
+                </div>
+
+                <div class="detail-box">
+                    <h4>Total Amount</h4>
+                    <p class="amount">
+                        ₹ <span th:text="${booking.amount}"></span>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EMPTY HISTORY -->
+    <div class="empty"
+         th:if="${#lists.size(bookings) == 0}">
+
+        <i class="fa-solid fa-clock-rotate-left"></i>
+
+        <h2>No Booking History Found</h2>
+
+        <p>
+            You haven't booked any parking slots yet.
+        </p>
+
+    </div>
 
 </div>
 
+<!-- Buttons -->
+<div class="actions">
+
+    <a href="/user/slots"
+       class="btn dashboard-btn">
+
+       <i class="fa-solid fa-house"></i>
+       Dashboard
+
+    </a>
+
+    <a href="/logout"
+       class="btn logout-btn">
+
+       <i class="fa-solid fa-right-from-bracket"></i>
+       Logout
+
+    </a>
+
 </div>
-
-<br>
-
-<a href="/user/slots" style="color:white;">⬅ Back to Slots</a>
 
 </body>
 </html>

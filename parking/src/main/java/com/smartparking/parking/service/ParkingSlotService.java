@@ -12,61 +12,52 @@ import java.util.List;
 @Service
 public class ParkingSlotService {
 
-    private final ParkingSlotRepository repository;
-    private final BookingRepository bookingRepository;
+    private final ParkingSlotRepository slotRepo;
+    private final BookingRepository bookingRepo;
 
-    // ✅ Constructor Injection (ONLY THIS)
-    public ParkingSlotService(ParkingSlotRepository repository,
-                              BookingRepository bookingRepository) {
-        this.repository = repository;
-        this.bookingRepository = bookingRepository;
+    public ParkingSlotService(ParkingSlotRepository slotRepo,
+                              BookingRepository bookingRepo) {
+        this.slotRepo = slotRepo;
+        this.bookingRepo = bookingRepo;
     }
 
-    // 🚗 SLOT METHODS
-
+    // GET ALL SLOTS
     public List<ParkingSlot> getAllSlots() {
-        return repository.findAll();
+        return slotRepo.findAll();
     }
 
+    // SAVE SLOT
     public void saveSlot(ParkingSlot slot) {
-        repository.save(slot);
+        slotRepo.save(slot);
     }
 
-    public void deleteSlot(Long id) {
-        repository.deleteById(id);
-    }
-
+    // GET SLOT BY ID
     public ParkingSlot getSlotById(Long id) {
-        return repository.findById(id).orElse(null);
+        return slotRepo.findById(id).orElse(null);
     }
 
-    public void bookSlot(Long id) {
-        ParkingSlot slot = repository.findById(id).orElseThrow();
-        slot.setAvailable(false);
-        repository.save(slot);
+    // DELETE SLOT
+    public void deleteSlot(Long id) {
+        slotRepo.deleteById(id);
     }
 
-    // 📊 BOOKING METHODS
-    public Booking saveBooking(Booking booking) {
-        return bookingRepository.save(booking);
+    // SAVE BOOKING
+    public void saveBooking(Booking booking) {
+        bookingRepo.save(booking);
     }
 
-    public List<Booking> getUserBookings(String username) {
-        return bookingRepository.findByUsername(username);
-    }
-
-    public List<Booking> getAllBookings() {
-        return bookingRepository.findAll();
-    }
-
+    // GET BOOKING BY ID
     public Booking getBookingById(Long id) {
-        return bookingRepository.findById(id).orElse(null);
+        return bookingRepo.findById(id).orElse(null);
     }
 
-    public double getTotalRevenue() {
-        return bookingRepository.findAll()
-                .stream()
-                .mapToDouble(Booking::getAmount)
-                .sum();
+    // GET ALL BOOKINGS
+    public List<Booking> getAllBookings() {
+        return bookingRepo.findAll();
+    }
+
+    // USER BOOKINGS
+    public List<Booking> getUserBookings(String username) {
+        return bookingRepo.findByUsername(username);
     }
 }

@@ -1,87 +1,231 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Admin Login</title>
+<title>Smart Parking Login</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #3b82f6, #9333ea);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .login-box {
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            width: 350px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-        h2 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
+<style>
 
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
 
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #3b82f6;
-            border: none;
-            color: white;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    overflow:hidden;
+}
 
-        button:hover {
-            background-color: #2563eb;
-        }
+/* Animated Background Glow */
 
-        .error {
-            color: red;
-            text-align: center;
-            margin-bottom: 10px;
-        }
+body::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(0,255,200,0.15);
+    border-radius:50%;
+    top:-100px;
+    left:-100px;
+    filter:blur(100px);
+}
 
-        .logout {
-            color: green;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-    </style>
+body::after{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(0,120,255,0.15);
+    border-radius:50%;
+    bottom:-100px;
+    right:-100px;
+    filter:blur(100px);
+}
+
+/* Login Card */
+
+.login-box{
+    position:relative;
+    width:400px;
+    padding:45px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+    text-align:center;
+    animation:fadeIn 1s ease;
+    z-index:10;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.logo{
+    font-size:65px;
+    margin-bottom:10px;
+}
+
+h1{
+    color:white;
+    font-size:34px;
+    font-weight:700;
+}
+
+.subtitle{
+    color:#dcdcdc;
+    margin-top:8px;
+    margin-bottom:30px;
+    font-size:15px;
+}
+
+/* Input Fields */
+
+.input-group{
+    position:relative;
+    margin-bottom:22px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px 18px;
+    border:none;
+    border-radius:14px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input::placeholder{
+    color:#e0e0e0;
+}
+
+.input-group input:focus{
+    background:rgba(255,255,255,0.22);
+    box-shadow:0 0 12px rgba(0,255,200,0.5);
+}
+
+/* Button */
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0 10px 20px rgba(0,114,255,0.4);
+}
+
+/* Links */
+
+.bottom-links{
+    margin-top:22px;
+    color:white;
+    font-size:14px;
+}
+
+.bottom-links a{
+    color:#00e5ff;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.bottom-links a:hover{
+    text-decoration:underline;
+}
+
+/* Role Badge */
+
+.role{
+    margin-top:15px;
+    display:inline-block;
+    padding:7px 18px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:13px;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="login-box">
 
-    <h2>🔐 Admin Login</h2>
+    <div class="logo">🚗</div>
 
-    <div th:if="${param.error}" class="error">
-        Invalid username or password
-    </div>
+    <h1>Smart Parking</h1>
 
-    <div th:if="${param.logout}" class="logout">
-        You have been logged out successfully
-    </div>
+    <p class="subtitle">
+        Secure • Fast • Smart Parking Management
+    </p>
 
     <form th:action="@{/login}" method="post">
-        <input type="text" name="username" placeholder="Username" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">Login</button>
+
+        <div class="input-group">
+            <input type="text"
+                   name="username"
+                   placeholder="Enter Username"
+                   required>
+        </div>
+
+        <div class="input-group">
+            <input type="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Login →
+        </button>
+
     </form>
+
+    <div class="bottom-links">
+        New User?
+        <a href="/register">Create Account</a>
+    </div>
+
+    <div class="role">
+        Admin & User Access
+    </div>
 
 </div>
 

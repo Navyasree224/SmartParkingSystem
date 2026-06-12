@@ -5,13 +5,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
-@EnableWebSecurity
 public class SecurityConfig {
 
     private final CustomUserDetailsService userDetailsService;
@@ -20,49 +18,78 @@ public class SecurityConfig {
         this.userDetailsService = userDetailsService;
     }
 
+    // PASSWORD ENCODER
     @Bean
     public PasswordEncoder passwordEncoder() {
         return NoOpPasswordEncoder.getInstance();
     }
 
+    // AUTH PROVIDER
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
 
-        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
+        DaoAuthenticationProvider authProvider =
+                new DaoAuthenticationProvider();
+
         authProvider.setUserDetailsService(userDetailsService);
         authProvider.setPasswordEncoder(passwordEncoder());
 
         return authProvider;
     }
 
+    // SECURITY CONFIG
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
 
         http
+
             .csrf(csrf -> csrf.disable())
 
             .authenticationProvider(authenticationProvider())
 
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/login").permitAll()
+
+                    .requestMatchers(
+                            "/login",
+                            "/register",
+                            "/css/**",
+                            "/js/**",
+                            "/images/**"
+                    ).permitAll()
+
                     .requestMatchers("/h2-console/**").permitAll()
-                    .requestMatchers("/admin/**").hasRole("ADMIN")
-                    .requestMatchers("/user/**").hasAnyRole("USER","ADMIN")
-                    .anyRequest().authenticated()
+
+                    .requestMatchers("/admin/**")
+                    .hasRole("ADMIN")
+
+                    .requestMatchers("/user/**")
+                    .hasAnyRole("USER", "ADMIN")
+
+                    .anyRequest()
+                    .authenticated()
             )
 
             .formLogin(form -> form
-                    .loginPage("/login")
-                    .defaultSuccessUrl("/admin/dashboard", true)
-                    .permitAll()
-            )
+    .loginPage("/login")
+    .successHandler((request, response, authentication) -> {
 
-            .logout(logout -> logout
-                    .logoutSuccessUrl("/login?logout")
-                    .permitAll()
-            );
+        boolean isAdmin = authentication.getAuthorities()
+                .stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
 
-        http.headers(headers -> headers.frameOptions(frame -> frame.disable()));
+        if (isAdmin) {
+            response.sendRedirect("/admin/dashboard");
+        } else {
+            response.sendRedirect("/user/slots");
+        }
+    })
+    .permitAll()
+);
+
+        // H2 CONSOLE FIX
+        http.headers(headers ->
+                headers.frameOptions(frame -> frame.disable()));
 
         return http.build();
     }

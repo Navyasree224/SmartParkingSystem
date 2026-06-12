@@ -3,89 +3,461 @@
 <head>
 <title>Admin Dashboard</title>
 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
 <style>
-body {
-    font-family: 'Segoe UI';
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    text-align: center;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-h1 {
-    margin-top: 20px;
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    min-height:100vh;
+    color:white;
+    overflow-x:hidden;
 }
 
-.container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+/* Background Glow */
+body::before{
+    content:'';
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:rgba(255,255,255,0.06);
+    border-radius:50%;
+    top:-150px;
+    right:-150px;
+    filter:blur(50px);
+    z-index:-1;
 }
 
-.card {
-    background: white;
-    color: black;
-    width: 220px;
-    margin: 20px;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-    transition: 0.3s;
+body::after{
+    content:'';
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    bottom:-120px;
+    left:-120px;
+    filter:blur(50px);
+    z-index:-1;
 }
 
-.card:hover {
-    transform: scale(1.05);
+/* Navbar */
+.navbar{
+    width:100%;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
 }
 
-.btn {
-    display: inline-block;
-    margin: 10px;
-    padding: 10px 20px;
-    background: white;
-    color: black;
-    border-radius: 20px;
-    text-decoration: none;
-    transition: 0.3s;
+.logo{
+    font-size:28px;
+    font-weight:bold;
 }
 
-.btn:hover {
-    background: black;
-    color: white;
+.admin-info{
+    display:flex;
+    align-items:center;
+    gap:15px;
 }
+
+.admin-info i{
+    font-size:28px;
+}
+
+/* Dashboard Container */
+.dashboard{
+    width:95%;
+    max-width:1300px;
+    margin:40px auto;
+}
+
+/* Heading */
+.heading{
+    margin-bottom:30px;
+}
+
+.heading h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.heading p{
+    color:#dbeafe;
+    font-size:16px;
+}
+
+/* Stats Cards */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:24px;
+    padding:28px;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.card-top i{
+    font-size:34px;
+}
+
+.card h2{
+    font-size:36px;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#dbeafe;
+}
+
+/* Colors */
+.blue{
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+}
+
+.green{
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+}
+
+.orange{
+    background:linear-gradient(135deg,#f59e0b,#d97706);
+}
+
+.red{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+
+/* Table Section */
+.table-section{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    border-radius:28px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.table-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.table-title h2{
+    font-size:28px;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:18px;
+}
+
+table thead{
+    background:rgba(255,255,255,0.15);
+}
+
+table th{
+    padding:16px;
+    text-align:left;
+    color:#fff;
+}
+
+table td{
+    padding:16px;
+    background:rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+table tr:hover td{
+    background:rgba(255,255,255,0.1);
+}
+
+/* Status */
+.status{
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.available{
+    background:#22c55e;
+    color:white;
+}
+
+.occupied{
+    background:#ef4444;
+    color:white;
+}
+
+/* Buttons */
+.action-btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:14px;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.edit-btn{
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+}
+
+.delete-btn{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+
+.action-btn:hover{
+    transform:scale(1.05);
+}
+
+/* Bottom Buttons */
+.bottom-actions{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.bottom-actions a{
+    text-decoration:none;
+    color:white;
+    padding:14px 24px;
+    border-radius:18px;
+    font-weight:bold;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.add-btn{
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+}
+
+.logout-btn{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+
+.bottom-actions a:hover{
+    transform:translateY(-4px);
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .heading h1{
+        font-size:30px;
+    }
+
+    table{
+        font-size:14px;
+    }
+
+    table th,
+    table td{
+        padding:10px;
+    }
+}
+
 </style>
-
 </head>
 
 <body>
 
-<h1>🚗 Admin Dashboard</h1>
+<!-- Navbar -->
+<div class="navbar">
 
-<div class="container">
-
-    <div class="card">
-        <h3>Total Slots</h3>
-        <p th:text="${totalSlots}"></p>
+    <div class="logo">
+        🚗 Smart Parking Admin
     </div>
 
-    <div class="card">
-        <h3>Available</h3>
-        <p th:text="${availableSlots}"></p>
-    </div>
-
-    <div class="card">
-        <h3>Occupied</h3>
-        <p th:text="${occupiedSlots}"></p>
-    </div>
-
-    <div class="card">
-        <h3>Revenue</h3>
-        <p>₹ <span th:text="${totalRevenue}"></span></p>
+    <div class="admin-info">
+        <i class="fa-solid fa-user-shield"></i>
+        <span>Administrator</span>
     </div>
 
 </div>
 
-<a href="/admin/slots" class="btn">Manage Slots</a>
-<a href="/admin/bookings" class="btn">View Bookings</a>
-<a href="/logout" class="btn">Logout</a>
+<!-- Dashboard -->
+<div class="dashboard">
+
+    <!-- Heading -->
+    <div class="heading">
+        <h1>Dashboard Overview</h1>
+        <p>Manage parking slots, monitor bookings, and track system activity.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+
+        <div class="card blue">
+            <div class="card-top">
+                <h3>Total Slots</h3>
+                <h2 th:text="${totalSlots}"></h2>
+                <i class="fa-solid fa-square-parking"></i>
+            </div>
+
+            <h2 th:text="${totalSlots}">20</h2>
+            <p>Total parking slots available</p>
+        </div>
+
+        <div class="card green">
+            <div class="card-top">
+                <h3>Available</h3>
+                <h2 th:text="${availableSlots}"></h2>
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h2 th:text="${availableSlots}">12</h2>
+            <p>Slots currently available</p>
+        </div>
+
+        <div class="card red">
+            <div class="card-top">
+                <h3>Occupied</h3>
+                <h2 th:text="${occupiedSlots}"></h2>
+                <i class="fa-solid fa-car"></i>
+            </div>
+
+            <h2 th:text="${occupiedSlots}">8</h2>
+            <p>Slots currently occupied</p>
+        </div>
+
+        <div class="card orange">
+            <div class="card-top">
+                <h3>Revenue</h3>
+                <h2>₹ <span th:text="${revenue}"></span></h2>
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+            </div>
+
+            <h2>₹ <span th:text="${revenue}">2500</span></h2>
+            <p>Total earnings</p>
+        </div>
+
+    </div>
+
+    <!-- Table -->
+    <div class="table-section">
+
+        <div class="table-title">
+            <h2>Parking Slots</h2>
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Slot No</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Vehicle</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="slot : ${slots}">
+
+                    <td th:text="${slot.slotNumber}"></td>
+
+                    <td th:text="${slot.location}"></td>
+
+                    <td>
+                        <span th:class="'status ' + 
+                            (${slot.available} ? 'available' : 'occupied')">
+
+                            <span th:text="${slot.available ? 'Available' : 'Occupied'}"></span>
+
+                        </span>
+                    </td>
+
+                    <td th:text="${slot.vehicleNumber} ?: '---'"></td>
+
+                    <td>
+
+                        <a th:href="@{/admin/edit/{id}(id=${slot.id})}">
+                            <button class="action-btn edit-btn">
+                                Edit
+                            </button>
+                        </a>
+
+                        <a th:href="@{/admin/delete/{id}(id=${slot.id})}">
+                            <button class="action-btn delete-btn">
+                                Delete
+                            </button>
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Bottom Buttons -->
+    <div class="bottom-actions">
+
+        <a href="/admin/add" class="add-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Slot
+        </a>
+
+        <a href="/logout" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</div>
 
 </body>
 </html>

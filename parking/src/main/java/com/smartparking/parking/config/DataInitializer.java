@@ -2,36 +2,45 @@ package com.smartparking.parking.config;
 
 import com.smartparking.parking.model.User;
 import com.smartparking.parking.repository.UserRepository;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
-@Configuration
+import jakarta.annotation.PostConstruct;
+
+import org.springframework.stereotype.Component;
+
+@Component
 public class DataInitializer {
 
-    @Bean
-    CommandLineRunner initUsers(UserRepository userRepository) {
-        return args -> {
+    private final UserRepository userRepository;
 
-            if (userRepository.findByUsername("admin").isEmpty()) {
+    public DataInitializer(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
-                User admin = new User();
-                admin.setUsername("admin");
-                admin.setPassword("admin123");
-                admin.setRole("ADMIN");
+    @PostConstruct
+    public void init() {
 
-                userRepository.save(admin);
-            }
+        // ADMIN
+        if (userRepository.findByUsername("admin") == null) {
 
-            if (userRepository.findByUsername("navya").isEmpty()) {
+            User admin = new User();
 
-                User user = new User();
-                user.setUsername("navya");
-                user.setPassword("password");
-                user.setRole("USER");
+            admin.setUsername("admin");
+            admin.setPassword("admin123");
+            admin.setRole("ROLE_ADMIN");
 
-                userRepository.save(user);
-            }
-        };
+            userRepository.save(admin);
+        }
+
+        // USER
+        if (userRepository.findByUsername("user") == null) {
+
+            User user = new User();
+
+            user.setUsername("user");
+            user.setPassword("user123");
+            user.setRole("ROLE_USER");
+
+            userRepository.save(user);
+        }
     }
 }

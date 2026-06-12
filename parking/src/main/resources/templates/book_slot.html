@@ -1,109 +1,315 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<title>Book Slot</title>
+<title>Book Parking Slot</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #43cea2, #185a9d);
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* Card */
-.card {
-    background: white;
-    padding: 30px;
-    width: 320px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    text-align: center;
-    animation: slideUp 0.6s ease;
+body{
+    font-family:'Segoe UI',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),
+    rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    overflow:hidden;
 }
 
-/* Title */
-h2 {
-    margin-bottom: 15px;
-    color: #333;
+/* Animated Background Blur */
+
+.bg-circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.5;
+    animation:float 8s infinite ease-in-out;
 }
 
-/* Inputs */
-input {
-    width: 90%;
-    padding: 10px;
-    margin: 8px 0;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    transition: 0.3s;
+.circle1{
+    width:250px;
+    height:250px;
+    background:#00c6ff;
+    top:-80px;
+    left:-80px;
 }
 
-input:focus {
-    border-color: #43cea2;
-    outline: none;
-    box-shadow: 0 0 5px #43cea2;
+.circle2{
+    width:300px;
+    height:300px;
+    background:#7b2ff7;
+    bottom:-100px;
+    right:-100px;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(20px);}
+    100%{transform:translateY(0px);}
+}
+
+/* Main Card */
+
+.card{
+    position:relative;
+    width:420px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 15px 35px rgba(0,0,0,0.5);
+    animation:fadeIn 0.8s ease;
+    z-index:2;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Heading */
+
+.title{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+}
+
+.title i{
+    font-size:45px;
+    margin-bottom:15px;
+    color:#00d4ff;
+}
+
+.title h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#dcdcdc;
+    font-size:15px;
+}
+
+/* Slot Info */
+
+.slot-box{
+    background:rgba(255,255,255,0.12);
+    padding:14px;
+    border-radius:15px;
+    color:white;
+    text-align:center;
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+/* Input Group */
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:white;
+    font-weight:500;
+}
+
+.input-box{
+    position:relative;
+}
+
+.input-box i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#555;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px 14px 14px 45px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+    background:white;
 }
 
 /* Button */
-button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 25px;
-    background: linear-gradient(135deg, #28a745, #6ddf7c);
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
 }
 
-button:hover {
-    transform: scale(1.05);
-    background: linear-gradient(135deg, #218838, #5cd36a);
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,114,255,0.4);
 }
 
-/* Animation */
-@keyframes slideUp {
-    from {
-        transform: translateY(40px);
-        opacity: 0;
-    }
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
+/* Back Link */
+
+.back{
+    text-align:center;
+    margin-top:20px;
 }
+
+.back a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.back a:hover{
+    color:#00d4ff;
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+.card{
+    width:92%;
+    padding:30px 22px;
+}
+
+.title h2{
+    font-size:26px;
+}
+
+}
+
 </style>
-
 </head>
 
 <body>
 
+<div class="bg-circle circle1"></div>
+<div class="bg-circle circle2"></div>
+
 <div class="card">
 
-<h2>🚗 Book Parking Slot</h2>
+    <div class="title">
+        <i class="fa-solid fa-square-parking"></i>
+        <h2>Book Parking Slot</h2>
+        <p>Reserve your smart parking space instantly</p>
+    </div>
 
-<p>Slot: <b th:text="${slot.slotNumber}"></b></p>
+    <div class="slot-box">
+        🚗 Slot Number :
+        <strong th:text="${slot.slotNumber}"></strong>
+    </div>
 
-<form action="/user/book" method="post">
+    <form action="/user/book" method="post">
 
-    <input type="hidden" name="id" th:value="${slot.id}" />
+        <input type="hidden"
+               name="id"
+               th:value="${slot.id}" />
 
-    <input type="text" name="vehicleNumber" placeholder="Enter Vehicle Number" required>
+        <!-- Vehicle Number -->
 
-    <input type="date" name="date" required>
+        <div class="input-group">
+            <label>Vehicle Number</label>
 
-    <input type="time" name="inTime" required>
+            <div class="input-box">
+                <i class="fa-solid fa-car"></i>
 
-    <input type="time" name="outTime" required>
+                <input type="text"
+                       name="vehicleNumber"
+                       placeholder="Enter Vehicle Number"
+                       required>
+            </div>
+        </div>
 
-    <button type="submit">Proceed to Payment 💳</button>
+        <!-- Date -->
 
-</form>
+        <div class="input-group">
+            <label>Select Date</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-calendar"></i>
+
+                <input type="date"
+                       name="date"
+                       required>
+            </div>
+        </div>
+
+        <!-- In Time -->
+
+        <div class="input-group">
+            <label>In Time</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-clock"></i>
+
+                <input type="time"
+                       name="inTime"
+                       required>
+            </div>
+        </div>
+
+        <!-- Out Time -->
+
+        <div class="input-group">
+            <label>Out Time</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-clock"></i>
+
+                <input type="time"
+                       name="outTime"
+                       required>
+            </div>
+        </div>
+
+        <button class="btn" type="submit">
+            Proceed To Payment 💳
+        </button>
+
+    </form>
+
+    <div class="back">
+        <a href="/user/slots">
+            ← Back To Dashboard
+        </a>
+    </div>
 
 </div>
 

@@ -3,90 +3,257 @@
 <head>
 <title>Payment Successful</title>
 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
 <style>
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #43cea2, #185a9d);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* Card */
-.card {
-    background: white;
-    padding: 35px;
-    width: 340px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    animation: pop 0.6s ease;
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Background Glow */
+body::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    top:-150px;
+    right:-150px;
+    filter:blur(40px);
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:rgba(255,255,255,0.06);
+    border-radius:50%;
+    bottom:-120px;
+    left:-120px;
+    filter:blur(40px);
+}
+
+/* Success Card */
+.success-card{
+    position:relative;
+    z-index:10;
+    width:420px;
+    padding:40px;
+    border-radius:28px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 15px 35px rgba(0,0,0,0.35);
+    text-align:center;
+    color:white;
+    animation:slideUp 0.7s ease;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 /* Success Icon */
-.check {
-    font-size: 60px;
-    color: #28a745;
-    margin-bottom: 10px;
+.icon{
+    width:110px;
+    height:110px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 10px 30px rgba(34,197,94,0.5);
+    animation:pop 0.8s ease;
 }
 
-/* Text */
-h2 {
-    color: #28a745;
-    margin-bottom: 10px;
+.icon i{
+    font-size:55px;
+    color:white;
 }
 
-p {
-    color: #555;
-    margin-bottom: 20px;
-}
-
-/* Button */
-button {
-    width: 100%;
-    padding: 12px;
-    border-radius: 25px;
-    background: linear-gradient(135deg, #28a745, #6ddf7c);
-    color: white;
-    border: none;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: scale(1.05);
-}
-
-/* Animation */
-@keyframes pop {
-    from {
-        transform: scale(0.8);
-        opacity: 0;
+@keyframes pop{
+    0%{
+        transform:scale(0);
     }
-    to {
-        transform: scale(1);
-        opacity: 1;
+    80%{
+        transform:scale(1.1);
+    }
+    100%{
+        transform:scale(1);
     }
 }
+
+/* Heading */
+h1{
+    margin-top:25px;
+    font-size:34px;
+    font-weight:700;
+}
+
+p{
+    margin-top:12px;
+    color:#dbeafe;
+    line-height:1.6;
+    font-size:16px;
+}
+
+/* Ticket Box */
+.ticket-box{
+    margin-top:25px;
+    background:rgba(255,255,255,0.08);
+    padding:18px;
+    border-radius:18px;
+    text-align:left;
+}
+
+.ticket-row{
+    display:flex;
+    justify-content:space-between;
+    margin:12px 0;
+    font-size:15px;
+}
+
+.ticket-row span{
+    color:#dbeafe;
+}
+
+/* Buttons */
+.btn-group{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    text-decoration:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+}
+
+/* Dashboard Button */
+.dashboard-btn{
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+    color:white;
+    box-shadow:0 10px 25px rgba(59,130,246,0.4);
+}
+
+.dashboard-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* History Button */
+.history-btn{
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+    color:white;
+    box-shadow:0 10px 25px rgba(34,197,94,0.4);
+}
+
+.history-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* Footer */
+.footer{
+    margin-top:25px;
+    font-size:14px;
+    color:#cbd5e1;
+}
+
 </style>
-
 </head>
 
 <body>
 
-<div class="card">
+<div class="success-card">
 
-<div class="check">✅</div>
+    <!-- Success Icon -->
+    <div class="icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
 
-<h2>Payment Successful!</h2>
+    <!-- Heading -->
+    <h1>Payment Successful!</h1>
 
-<p>Your parking slot has been booked successfully.</p>
+    <p>
+        Your parking slot has been booked successfully.
+        Thank you for using Smart Parking System.
+    </p>
 
-<form action="/user/slots" method="get">
-    <button>Go to Dashboard 🚗</button>
-</form>
+    <!-- Booking Summary -->
+    <div class="ticket-box">
+
+        <div class="ticket-row">
+            <strong>Status</strong>
+            <span>PAID</span>
+        </div>
+
+        <div class="ticket-row">
+            <strong>Booking</strong>
+            <span>Confirmed</span>
+        </div>
+
+        <div class="ticket-row">
+            <strong>Payment</strong>
+            <span>Secure Transaction</span>
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+
+        <a href="/user/slots" class="btn dashboard-btn">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="/user/history" class="btn history-btn">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            History
+        </a>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        🚗 Smart Parking System
+    </div>
 
 </div>
 
