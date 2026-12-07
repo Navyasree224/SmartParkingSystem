@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile - Smart Parking</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button, .back {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Profile</h2>
+
+    <p class="subtitle">Update your Smart Parking account username</p>
+
+    <div th:if="${errorMessage}"
+         class="message error"
+         th:text="${errorMessage}">
+    </div>
+
+    <div th:if="${successMessage}"
+         class="message success"
+         th:text="${successMessage}">
+    </div>
+
+    <form th:action="@{/user/update-profile}" method="post">
+
+        <label for="username">Username</label>
+
+        <input type="text"
+               id="username"
+               name="username"
+               th:value="${user.username}"
+               minlength="3"
+               maxlength="30"
+               pattern="[a-zA-Z0-9_]+"
+               title="Use 3-30 letters, numbers, or underscores."
+               required>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a th:href="@{/user/profile}" class="back">
+        Back to Profile
+    </a>
+
+    <p class="note">
+        Note: If you change your username, you will be logged out.
+        Please log in again using your new username. Username changes
+        are not allowed when you have booking history.
+    </p>
+
+</div>
+
+</body>
+</html>

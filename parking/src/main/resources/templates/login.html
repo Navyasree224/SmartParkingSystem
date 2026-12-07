@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -9,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -18,19 +18,17 @@
 }
 
 body{
-    height:100vh;
+    min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
+    padding:20px;
     background:
     linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
     url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=1600&auto=format&fit=crop');
     background-size:cover;
     background-position:center;
-    overflow:hidden;
 }
-
-/* Animated Background Glow */
 
 body::before{
     content:'';
@@ -56,11 +54,10 @@ body::after{
     filter:blur(100px);
 }
 
-/* Login Card */
-
 .login-box{
     position:relative;
     width:400px;
+    max-width:100%;
     padding:45px;
     border-radius:25px;
     background:rgba(255,255,255,0.12);
@@ -101,8 +98,6 @@ h1{
     font-size:15px;
 }
 
-/* Input Fields */
-
 .input-group{
     position:relative;
     margin-bottom:22px;
@@ -129,7 +124,20 @@ h1{
     box-shadow:0 0 12px rgba(0,255,200,0.5);
 }
 
-/* Button */
+.forgot-link{
+    display:block;
+    text-align:right;
+    margin-top:-12px;
+    margin-bottom:18px;
+    color:#00e5ff;
+    font-size:13px;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.forgot-link:hover{
+    text-decoration:underline;
+}
 
 .login-btn{
     width:100%;
@@ -150,8 +158,6 @@ h1{
     box-shadow:0 10px 20px rgba(0,114,255,0.4);
 }
 
-/* Links */
-
 .bottom-links{
     margin-top:22px;
     color:white;
@@ -168,8 +174,6 @@ h1{
     text-decoration:underline;
 }
 
-/* Role Badge */
-
 .role{
     margin-top:15px;
     display:inline-block;
@@ -179,6 +183,29 @@ h1{
     color:white;
     font-size:13px;
     border:1px solid rgba(255,255,255,0.2);
+}
+
+/* LOGIN ERROR MESSAGE */
+.error-message{
+    color:#ff6b6b;
+    background:rgba(255,0,0,0.12);
+    border:1px solid rgba(255,100,100,0.3);
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:18px;
+    font-size:14px;
+    font-weight:500;
+}
+
+/* LOGOUT MESSAGE */
+.success-message{
+    color:#00ffcc;
+    background:rgba(0,255,200,0.1);
+    border:1px solid rgba(0,255,200,0.3);
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:18px;
+    font-size:14px;
 }
 
 </style>
@@ -196,6 +223,18 @@ h1{
         Secure • Fast • Smart Parking Management
     </p>
 
+    <!-- LOGIN ERROR -->
+    <div th:if="${param.error}" class="error-message">
+        Invalid username or password!
+        Please try again.
+    </div>
+
+    <!-- LOGOUT SUCCESS -->
+    <div th:if="${param.logout}" class="success-message">
+        You have been logged out successfully.
+    </div>
+
+    <!-- LOGIN FORM -->
     <form th:action="@{/login}" method="post">
 
         <div class="input-group">
@@ -211,6 +250,10 @@ h1{
                    placeholder="Enter Password"
                    required>
         </div>
+
+        <a href="/forgot-password" class="forgot-link">
+            Forgot Password?
+        </a>
 
         <button type="submit" class="login-btn">
             Login →
@@ -231,3 +274,4 @@ h1{
 
 </body>
 </html>
+```

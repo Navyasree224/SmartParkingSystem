@@ -1,116 +1,190 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<title>Add Parking Slot</title>
+    <title>Add Parking Slots</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body{
-    margin:0;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-family:'Segoe UI',sans-serif;
-    background:linear-gradient(135deg,#141e30,#243b55);
-}
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg,#141e30,#243b55);
+            padding: 20px;
+        }
 
-.card{
-    width:400px;
-    background:rgba(255,255,255,0.1);
-    backdrop-filter:blur(12px);
-    padding:40px;
-    border-radius:20px;
-    text-align:center;
-    color:white;
-    box-shadow:0 8px 32px rgba(0,0,0,0.3);
-}
+        .card {
+            width: 450px;
+            max-width: 100%;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
 
-h1{
-    margin-bottom:25px;
-}
+        h1 {
+            margin-bottom: 10px;
+        }
 
-input{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    margin-bottom:20px;
-    font-size:16px;
-}
+        .subtitle {
+            color: #ddd;
+            margin-bottom: 25px;
+        }
 
-button{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    background:#00c6ff;
-    color:white;
-    font-size:18px;
-    cursor:pointer;
-    transition:0.3s;
-}
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
 
-button:hover{
-    background:#0072ff;
-    transform:scale(1.03);
-}
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            outline: none;
+        }
 
-.back{
-    display:inline-block;
-    margin-top:20px;
-    color:white;
-    text-decoration:none;
-}
-select {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 20px;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    background: rgba(255,255,255,0.9);
-    outline: none;
-}
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #00c6ff;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-</style>
+        button:hover {
+            background: #0072ff;
+            transform: scale(1.02);
+        }
 
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .preview {
+            background: rgba(255,255,255,0.12);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #ffaaaa;
+            margin-bottom: 15px;
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="card">
 
-    <h1>➕ Add Parking Slot</h1>
+    <h1>➕ Add Parking Slots</h1>
 
-   <form action="/admin/save" method="post">
+    <p class="subtitle">
+        Generate multiple parking slots at once
+    </p>
 
-    <!-- SLOT NUMBER -->
-    <input type="text"
-           name="slotNumber"
-           placeholder="Enter Slot Number"
-           required>
+    <p class="error" th:if="${errorMessage}"
+       th:text="${errorMessage}"></p>
 
-    <!-- LOCATION -->
-    <select name="location" required>
-        <option value="">Select Parking Location</option>
-        <option value="Basement A">Basement A</option>
-        <option value="Basement B">Basement B</option>
-        <option value="Ground Floor">Ground Floor</option>
-        <option value="First Floor">First Floor</option>
-        <option value="Second Floor">Second Floor</option>
-        <option value="Mall Parking">Mall Parking</option>
-        <option value="Office Parking">Office Parking</option>
-    </select>
+    <form action="/admin/bulk-save" method="post">
 
-    <button type="submit">Add Slot</button>
+        <label>Starting Letter</label>
+        <input type="text"
+               name="startingLetter"
+               id="startingLetter"
+               placeholder="Example: A"
+               maxlength="1"
+               pattern="[A-Za-z]"
+               style="text-transform:uppercase"
+               required>
 
-</form>
+        <label>Number of Slots</label>
+        <input type="number"
+               name="numberOfSlots"
+               id="numberOfSlots"
+               placeholder="Example: 100"
+               min="1"
+               max="1000"
+               required>
+
+        <label>Parking Location</label>
+        <select name="location" required>
+            <option value="">Select Parking Location</option>
+            <option value="Basement A">Basement A</option>
+            <option value="Basement B">Basement B</option>
+            <option value="Ground Floor">Ground Floor</option>
+            <option value="First Floor">First Floor</option>
+            <option value="Second Floor">Second Floor</option>
+            <option value="Mall Parking">Mall Parking</option>
+            <option value="Office Parking">Office Parking</option>
+        </select>
+
+        <div class="preview" id="preview">
+            Example: A1, A2, A3 ... A100
+        </div>
+
+        <button type="submit">
+            Generate Parking Slots
+        </button>
+
+    </form>
 
     <a href="/admin/dashboard" class="back">
         ← Back to Dashboard
     </a>
 
 </div>
+
+<script>
+    const letterInput = document.getElementById("startingLetter");
+    const countInput = document.getElementById("numberOfSlots");
+    const preview = document.getElementById("preview");
+
+    function updatePreview() {
+        const letter = letterInput.value.trim().toUpperCase();
+        const count = parseInt(countInput.value);
+
+        if (/^[A-Z]$/.test(letter) && count >= 1 && count <= 1000) {
+            preview.textContent =
+                "Example: " + letter + "1, " + letter + "2, " +
+                letter + "3 ... " + letter + count;
+        } else {
+            preview.textContent =
+                "Example: A1, A2, A3 ... A100";
+        }
+    }
+
+    letterInput.addEventListener("input", updatePreview);
+    countInput.addEventListener("input", updatePreview);
+</script>
 
 </body>
 </html>

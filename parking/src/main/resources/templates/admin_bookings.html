@@ -1,90 +1,822 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<title>All Bookings</title>
+    <title>All Bookings | Smart Parking Admin</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body {
-    font-family: 'Segoe UI';
-    background: linear-gradient(135deg, #1d2b64, #f8cdda);
-    text-align: center;
-    margin: 0;
-    color: white;
-}
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-h2 {
-    padding: 20px;
-}
+    <style>
+        :root {
+            --navy: #0f172a;
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --surface: #ffffff;
+            --green: #16a34a;
+            --red: #dc2626;
+            --amber: #d97706;
+        }
 
-.container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.card {
-    background: white;
-    color: black;
-    width: 260px;
-    margin: 15px;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-    animation: fadeIn 0.6s ease;
-    transition: 0.3s;
-}
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.10), transparent 35%),
+                linear-gradient(135deg, #f8fafc, #eef4ff);
+        }
 
-.card:hover {
-    transform: scale(1.05);
-}
+        /* NAVBAR */
+        .navbar {
+            min-height: 76px;
+            padding: 16px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: var(--navy);
+            color: white;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.16);
+        }
 
-.amount {
-    color: green;
-    font-weight: bold;
-}
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
 
-@keyframes fadeIn {
-    from {opacity: 0; transform: translateY(20px);}
-    to {opacity: 1; transform: translateY(0);}
-}
-</style>
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--blue);
+            font-size: 20px;
+        }
 
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 15px;
+            border-radius: 10px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.10);
+        }
+
+        /* PAGE */
+        .page {
+            width: min(1400px, 92%);
+            margin: 38px auto 50px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            letter-spacing: -1.2px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* SUMMARY CARDS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            padding: 23px;
+            background: var(--surface);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+        }
+
+        .stat-icon {
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 19px;
+        }
+
+        .icon-blue {
+            color: #1d4ed8;
+            background: #dbeafe;
+        }
+
+        .icon-green {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .icon-red {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .icon-amber {
+            color: #b45309;
+            background: #fef3c7;
+        }
+
+        .stat-card h2 {
+            margin-bottom: 5px;
+            font-size: clamp(23px, 2.5vw, 30px);
+            line-height: 1.1;
+            letter-spacing: -0.7px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* FILTER PANEL */
+        .filter-panel {
+            padding: 23px;
+            margin-bottom: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 17px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field {
+            position: relative;
+            min-width: 0;
+        }
+
+        .field.search-field i {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .filters input,
+        .filters select {
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            outline: none;
+            background: #f8fafc;
+            color: var(--text);
+            font: inherit;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .filters input {
+            padding-left: 43px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: var(--blue);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        /* BOOKINGS */
+        .records-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .records-heading h2 {
+            font-size: 21px;
+            letter-spacing: -0.4px;
+        }
+
+        .records-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            min-width: 0;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 16px;
+            margin-bottom: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .slot-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            color: var(--blue-dark);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .slot-title i {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            border-radius: 10px;
+            background: #eff6ff;
+        }
+
+        .booking-id {
+            flex: 0 0 auto;
+            padding: 6px 9px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+
+        .detail-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .detail-label i {
+            width: 15px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .detail-value {
+            max-width: 60%;
+            text-align: right;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 17px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .amount {
+            color: #15803d;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 13px;
+            font-size: 13px;
+        }
+
+        .status-label {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 999px;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .paid,
+        .active {
+            background: var(--green);
+        }
+
+        .pending {
+            background: var(--amber);
+        }
+
+        .cancelled {
+            background: var(--red);
+        }
+
+        .cancel-form {
+            margin-top: 18px;
+        }
+
+        .cancel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            min-height: 43px;
+            padding: 11px 15px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--red);
+            color: white;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .cancel-btn:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .cancelled-message {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            color: #b91c1c;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            padding: 42px 20px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .empty i {
+            margin-bottom: 12px;
+            color: #94a3b8;
+            font-size: 30px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 30px;
+            padding: 12px 18px;
+            border-radius: 11px;
+            background: var(--blue);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--blue-dark);
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                padding: 9px 10px;
+                margin: 0;
+            }
+
+            .page {
+                width: 92%;
+                margin-top: 26px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .records-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .filter-panel,
+            .card {
+                padding: 17px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .detail-row {
+                gap: 8px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<h2>📊 All Bookings (Admin)</h2>
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-icon"><i class="fa-solid fa-square-parking"></i></span>
+            <span>Smart Parking Admin</span>
+        </div>
 
-<div class="container">
+        <nav class="nav-links">
+            <a href="/admin/dashboard">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="/logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </nav>
+    </header>
 
-<div th:each="b : ${bookings}" class="card">
+    <main class="page">
 
-    <h3>Slot: <span th:text="${b.slotNumber}"></span></h3>
+        <section class="page-heading">
+            <div class="eyebrow">
+                <i class="fa-solid fa-chart-column"></i>
+                Booking Management
+            </div>
+            <h1>All Bookings</h1>
+            <p>Review reservations, monitor payment status, and manage active bookings.</p>
+        </section>
 
-    <p><b>User:</b> <span th:text="${b.username}"></span></p>
+        <!-- SUMMARY -->
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <div>
+                    <h2 th:text="${totalBookings}">0</h2>
+                    <p>Total Bookings</p>
+                </div>
+            </div>
 
-    <p><b>Vehicle:</b> <span th:text="${b.vehicleNumber}"></span></p>
+            <div class="stat-card">
+                <div class="stat-icon icon-green">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div>
+                    <h2 th:text="${activeBookings}">0</h2>
+                    <p>Active Bookings</p>
+                </div>
+            </div>
 
-    <p><b>Date:</b> <span th:text="${b.date}"></span></p>
+            <div class="stat-card">
+                <div class="stat-icon icon-red">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                </div>
+                <div>
+                    <h2 th:text="${cancelledBookings}">0</h2>
+                    <p>Cancelled Bookings</p>
+                </div>
+            </div>
 
-    <p><b>Time:</b> 
-        <span th:text="${b.inTime}"></span> - 
-        <span th:text="${b.outTime}"></span>
-    </p>
+            <div class="stat-card">
+                <div class="stat-icon icon-amber">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+                <div>
+                    <h2>
+                        ₹<span th:text="${#numbers.formatDecimal(totalRevenue, 1, 2)}">0.00</span>
+                    </h2>
+                    <p>Total Paid Revenue</p>
+                </div>
+            </div>
+        </section>
 
-    <p class="amount">₹ <span th:text="${b.amount}"></span></p>
+        <!-- SEARCH AND FILTERS -->
+        <section class="filter-panel">
+            <div class="filter-title">
+                <i class="fa-solid fa-sliders"></i>
+                Search and filter bookings
+            </div>
 
-</div>
+            <div class="filters">
+                <div class="field search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text"
+                           id="searchInput"
+                           placeholder="Search username or vehicle number..."
+                           oninput="filterBookings()">
+                </div>
 
-</div>
+                <div class="field">
+                    <select id="bookingFilter" onchange="filterBookings()">
+                        <option value="ALL">All Booking Status</option>
+                        <option value="ACTIVE">Active</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
 
-<br>
+                <div class="field">
+                    <select id="paymentFilter" onchange="filterBookings()">
+                        <option value="ALL">All Payment Status</option>
+                        <option value="PAID">Paid</option>
+                        <option value="PENDING">Pending</option>
+                    </select>
+                </div>
+            </div>
+        </section>
 
-<a href="/admin/dashboard" style="color:white;">⬅ Back</a>
+        <!-- BOOKING RECORDS -->
+        <section>
+            <div class="records-heading">
+                <h2>Booking Records</h2>
+                <p>Use the filters above to find a booking.</p>
+            </div>
 
-</body>
-</html>
-</table>
+            <div class="container" id="bookingContainer">
+
+                <article th:each="b : ${bookings}"
+                         class="card booking-card"
+                         th:attr="data-username=${b.username},
+                                  data-vehicle=${b.vehicleNumber},
+                                  data-booking-status=${b.bookingStatus},
+                                  data-payment-status=${b.paymentStatus}">
+
+                    <div class="card-header">
+                        <h3 class="slot-title">
+                            <i class="fa-solid fa-square-parking"></i>
+                            <span>Slot: <span th:text="${b.slotNumber}">A1</span></span>
+                        </h3>
+                        <span class="booking-id">
+                            ID #<span th:text="${b.id}">1</span>
+                        </span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fa-solid fa-user"></i> User</span>
+                        <span class="detail-value" th:text="${b.username}">username</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fa-solid fa-car"></i> Vehicle</span>
+                        <span class="detail-value" th:text="${b.vehicleNumber}">Vehicle</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fa-solid fa-calendar"></i> Date</span>
+                        <span class="detail-value" th:text="${b.date}">Date</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label"><i class="fa-solid fa-clock"></i> Time</span>
+                        <span class="detail-value">
+                            <span th:text="${b.inTime}">14:00</span>
+                            –
+                            <span th:text="${b.outTime}">16:00</span>
+                        </span>
+                    </div>
+
+                    <div class="amount-row">
+                        <span>Booking Amount</span>
+                        <span class="amount">₹<span th:text="${b.amount}">0.0</span></span>
+                    </div>
+
+                    <div class="status-row">
+                        <span class="status-label">Payment</span>
+                        <span class="badge"
+                              th:classappend="${b.paymentStatus == 'PAID'} ? ' paid' : ' pending'"
+                              th:text="${b.paymentStatus}">PAID</span>
+                    </div>
+
+                    <div class="status-row">
+                        <span class="status-label">Booking</span>
+                        <span class="badge"
+                              th:classappend="${b.bookingStatus == 'CANCELLED'} ? ' cancelled' : ' active'"
+                              th:text="${b.bookingStatus}">ACTIVE</span>
+                    </div>
+
+                    <div th:if="${b.bookingStatus == 'ACTIVE'}">
+                        <form class="cancel-form"
+                              th:action="@{/admin/cancel-booking/{id}(id=${b.id})}"
+                              method="post"
+                              onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                            <button type="submit" class="cancel-btn">
+                                <i class="fa-solid fa-ban"></i>
+                                Cancel Booking
+                            </button>
+                        </form>
+                    </div>
+
+                    <p class="cancelled-message"
+                       th:if="${b.bookingStatus == 'CANCELLED'}">
+                        <i class="fa-solid fa-circle-check"></i>
+                        This booking is cancelled.
+                    </p>
+                </article>
+
+                <div id="noResults" class="empty" style="display:none;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <p>No matching bookings found.</p>
+                </div>
+
+                <div th:if="${#lists.isEmpty(bookings)}" class="empty">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    <p>No bookings available yet.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <a href="/admin/dashboard" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <script>
+        function filterBookings() {
+            const searchValue = document.getElementById("searchInput").value.toLowerCase().trim();
+            const bookingFilter = document.getElementById("bookingFilter").value;
+            const paymentFilter = document.getElementById("paymentFilter").value;
+            const cards = document.querySelectorAll(".booking-card");
+            const noResults = document.getElementById("noResults");
+
+            let visibleCount = 0;
+
+            cards.forEach(function (card) {
+                const username = (card.dataset.username || "").toLowerCase();
+                const vehicle = (card.dataset.vehicle || "").toLowerCase();
+                const bookingStatus = (card.dataset.bookingStatus || "").toUpperCase();
+                const paymentStatus = (card.dataset.paymentStatus || "").toUpperCase();
+
+                const matchesSearch =
+                    username.includes(searchValue) || vehicle.includes(searchValue);
+
+                const matchesBooking =
+                    bookingFilter === "ALL" || bookingStatus === bookingFilter;
+
+                const matchesPayment =
+                    paymentFilter === "ALL" || paymentStatus === paymentFilter;
+
+                const visible = matchesSearch && matchesBooking && matchesPayment;
+                card.style.display = visible ? "" : "none";
+
+                if (visible) {
+                    visibleCount++;
+                }
+            });
+
+            noResults.style.display =
+                cards.length > 0 && visibleCount === 0 ? "block" : "none";
+        }
+    </script>
 
 </body>
 </html>

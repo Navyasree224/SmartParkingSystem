@@ -1,11 +1,14 @@
+
+
 package com.smartparking.parking.config;
 
 import com.smartparking.parking.service.CustomUserDetailsService;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -21,10 +24,10 @@ public class SecurityConfig {
     // PASSWORD ENCODER
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance();
+        return new LegacyCompatiblePasswordEncoder();
     }
 
-    // AUTH PROVIDER
+    // AUTHENTICATION PROVIDER
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
 
@@ -37,57 +40,92 @@ public class SecurityConfig {
         return authProvider;
     }
 
-    // SECURITY CONFIG
+    // SECURITY CONFIGURATION
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
 
         http
-
+            // CSRF
             .csrf(csrf -> csrf.disable())
 
+            // Authentication provider
             .authenticationProvider(authenticationProvider())
 
+            // Authorization
             .authorizeHttpRequests(auth -> auth
 
-                    .requestMatchers(
-                            "/login",
-                            "/register",
-                            "/css/**",
-                            "/js/**",
-                            "/images/**"
-                    ).permitAll()
+                // PUBLIC PAGES - NO LOGIN REQUIRED
+                .requestMatchers(
+                        "/",
+                        "/login",
+                        "/register",
+                        "/forgot-password",
+                        "/verify-security",
+                        "/reset-password",
+                        "/error"
+                ).permitAll()
 
-                    .requestMatchers("/h2-console/**").permitAll()
+                // PUBLIC STATIC RESOURCES
+                .requestMatchers(
+                        "/css/**",
+                        "/js/**",
+                        "/images/**",
+                        "/webjars/**",
+                        "/favicon.ico"
+                ).permitAll()
 
-                    .requestMatchers("/admin/**")
-                    .hasRole("ADMIN")
+                // H2 DATABASE CONSOLE
+                .requestMatchers("/h2-console/**").permitAll()
 
-                    .requestMatchers("/user/**")
-                    .hasAnyRole("USER", "ADMIN")
+                // ADMIN PAGES
+                .requestMatchers("/admin/**")
+                .hasRole("ADMIN")
 
-                    .anyRequest()
-                    .authenticated()
+                // USER PAGES
+                .requestMatchers("/user/**")
+                .hasAnyRole("USER", "ADMIN")
+
+                // ALL OTHER PAGES REQUIRE LOGIN
+                .anyRequest().authenticated()
             )
 
+            // LOGIN CONFIGURATION
             .formLogin(form -> form
-    .loginPage("/login")
-    .successHandler((request, response, authentication) -> {
 
-        boolean isAdmin = authentication.getAuthorities()
-                .stream()
-                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+                .loginPage("/login")
 
-        if (isAdmin) {
-            response.sendRedirect("/admin/dashboard");
-        } else {
-            response.sendRedirect("/user/slots");
-        }
-    })
-    .permitAll()
-);
+                .usernameParameter("username")
+                .passwordParameter("password")
 
-        // H2 CONSOLE FIX
+                .successHandler((request, response, authentication) -> {
+
+                    boolean isAdmin = authentication.getAuthorities()
+                            .stream()
+                            .anyMatch(authority ->
+                                    authority.getAuthority()
+                                            .equals("ROLE_ADMIN"));
+
+                    if (isAdmin) {
+                        response.sendRedirect("/admin/dashboard");
+                    } else {
+                        response.sendRedirect("/user/slots");
+                    }
+                })
+
+                .failureUrl("/login?error")
+
+                .permitAll()
+            )
+
+            // LOGOUT
+            .logout(logout -> logout
+                    .logoutUrl("/logout")
+                    .logoutSuccessUrl("/login?logout")
+                    .permitAll()
+            );
+
+        // H2 CONSOLE FRAME SUPPORT
         http.headers(headers ->
                 headers.frameOptions(frame -> frame.disable()));
 

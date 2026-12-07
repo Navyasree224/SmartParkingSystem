@@ -1,3 +1,4 @@
+
 package com.smartparking.parking.service;
 
 import com.smartparking.parking.model.User;
@@ -8,6 +9,7 @@ import org.springframework.security.core.userdetails.*;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
+import java.util.Locale;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -28,11 +30,19 @@ public class CustomUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("User not found");
         }
 
+        // Get the user's role
+        String role = user.getRole().trim().toUpperCase(Locale.ROOT);
+
+        // Add ROLE_ prefix if it is missing
+        if (!role.startsWith("ROLE_")) {
+            role = "ROLE_" + role;
+        }
+
         return new org.springframework.security.core.userdetails.User(
                 user.getUsername(),
                 user.getPassword(),
                 Collections.singleton(
-                        new SimpleGrantedAuthority(user.getRole())
+                        new SimpleGrantedAuthority(role)
                 )
         );
     }

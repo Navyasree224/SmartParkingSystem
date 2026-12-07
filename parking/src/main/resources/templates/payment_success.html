@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -23,13 +24,14 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    overflow:hidden;
+    padding:25px;
+    overflow-y:auto;
 }
 
 /* Background Glow */
 body::before{
     content:'';
-    position:absolute;
+    position:fixed;
     width:500px;
     height:500px;
     background:rgba(255,255,255,0.08);
@@ -41,7 +43,7 @@ body::before{
 
 body::after{
     content:'';
-    position:absolute;
+    position:fixed;
     width:400px;
     height:400px;
     background:rgba(255,255,255,0.06);
@@ -55,8 +57,9 @@ body::after{
 .success-card{
     position:relative;
     z-index:10;
-    width:420px;
-    padding:40px;
+    width:450px;
+    max-width:100%;
+    padding:35px;
     border-radius:28px;
     background:rgba(255,255,255,0.12);
     backdrop-filter:blur(18px);
@@ -80,8 +83,8 @@ body::after{
 
 /* Success Icon */
 .icon{
-    width:110px;
-    height:110px;
+    width:100px;
+    height:100px;
     margin:auto;
     border-radius:50%;
     background:linear-gradient(135deg,#22c55e,#16a34a);
@@ -93,7 +96,7 @@ body::after{
 }
 
 .icon i{
-    font-size:55px;
+    font-size:50px;
     color:white;
 }
 
@@ -111,8 +114,8 @@ body::after{
 
 /* Heading */
 h1{
-    margin-top:25px;
-    font-size:34px;
+    margin-top:22px;
+    font-size:32px;
     font-weight:700;
 }
 
@@ -120,7 +123,7 @@ p{
     margin-top:12px;
     color:#dbeafe;
     line-height:1.6;
-    font-size:16px;
+    font-size:15px;
 }
 
 /* Ticket Box */
@@ -135,6 +138,8 @@ p{
 .ticket-row{
     display:flex;
     justify-content:space-between;
+    align-items:center;
+    gap:10px;
     margin:12px 0;
     font-size:15px;
 }
@@ -143,9 +148,48 @@ p{
     color:#dbeafe;
 }
 
+/* QR Section */
+.qr-section{
+    margin-top:25px;
+    padding:22px;
+    background:rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:20px;
+    text-align:center;
+}
+
+.qr-section h3{
+    font-size:21px;
+    margin-bottom:8px;
+}
+
+.qr-section p{
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.qr-image{
+    width:220px;
+    height:220px;
+    max-width:100%;
+    object-fit:contain;
+    background:white;
+    padding:12px;
+    border-radius:15px;
+    margin:10px auto;
+    display:block;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+
+.qr-note{
+    font-size:13px;
+    color:#bfdbfe;
+    margin-top:12px;
+}
+
 /* Buttons */
 .btn-group{
-    margin-top:30px;
+    margin-top:25px;
     display:flex;
     gap:15px;
 }
@@ -155,7 +199,7 @@ p{
     padding:14px;
     border:none;
     border-radius:16px;
-    font-size:16px;
+    font-size:15px;
     font-weight:bold;
     cursor:pointer;
     transition:0.3s;
@@ -164,6 +208,20 @@ p{
     justify-content:center;
     align-items:center;
     gap:8px;
+}
+
+/* Download Ticket Button */
+.download-btn{
+    width:100%;
+    margin-top:20px;
+    background:linear-gradient(135deg,#f59e0b,#ea580c);
+    color:white;
+    box-shadow:0 10px 25px rgba(245,158,11,0.3);
+}
+
+.download-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 30px rgba(245,158,11,0.4);
 }
 
 /* Dashboard Button */
@@ -195,6 +253,45 @@ p{
     color:#cbd5e1;
 }
 
+/* Mobile Responsive */
+@media(max-width:480px){
+
+    body{
+        padding:15px;
+    }
+
+    .success-card{
+        padding:25px 20px;
+        border-radius:22px;
+    }
+
+    h1{
+        font-size:27px;
+    }
+
+    .icon{
+        width:85px;
+        height:85px;
+    }
+
+    .icon i{
+        font-size:42px;
+    }
+
+    .qr-image{
+        width:190px;
+        height:190px;
+    }
+
+    .btn-group{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+}
+
 </style>
 </head>
 
@@ -220,7 +317,7 @@ p{
 
         <div class="ticket-row">
             <strong>Status</strong>
-            <span>PAID</span>
+            <span style="color:#86efac;font-weight:bold;">PAID</span>
         </div>
 
         <div class="ticket-row">
@@ -230,12 +327,44 @@ p{
 
         <div class="ticket-row">
             <strong>Payment</strong>
-            <span>Secure Transaction</span>
+            <span>Successful</span>
         </div>
 
     </div>
 
-    <!-- Buttons -->
+    <!-- QR Code Section -->
+    <div class="qr-section">
+
+        <h3>
+            <i class="fa-solid fa-qrcode"></i>
+            Your Parking QR Code
+        </h3>
+
+        <p>
+            Scan this QR code to view your booking identification.
+        </p>
+
+        <img
+            th:src="@{/user/booking-qr/{id}(id=${booking.id})}"
+            alt="Parking Booking QR Code"
+            class="qr-image">
+
+        <p class="qr-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Keep this QR code safe and show it when you arrive.
+        </p>
+
+    </div>
+
+    <!-- Download Parking Ticket -->
+    <a th:href="@{/user/ticket/{id}/download(id=${booking.id})}"
+       class="btn download-btn">
+
+        <i class="fa-solid fa-file-pdf"></i>
+        Download Parking Ticket
+    </a>
+
+    <!-- Dashboard and History Buttons -->
     <div class="btn-group">
 
         <a href="/user/slots" class="btn dashboard-btn">
@@ -252,7 +381,8 @@ p{
 
     <!-- Footer -->
     <div class="footer">
-        🚗 Smart Parking System
+        <i class="fa-solid fa-car"></i>
+        Smart Parking System
     </div>
 
 </div>

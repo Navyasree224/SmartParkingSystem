@@ -133,6 +133,16 @@ body::after{
     color:white;
 }
 
+.active{
+    background:#16a34a;
+    color:white;
+}
+
+.cancelled{
+    background:#dc2626;
+    color:white;
+}
+
 /* Details Grid */
 .details{
     display:grid;
@@ -249,14 +259,23 @@ body::after{
                     <span th:text="${booking.slotNumber}"></span>
                 </div>
 
-                <div th:class="'status ' +
-                    (${booking.paymentStatus == 'PAID'} ? 'paid' : 'pending')">
+                <!-- Payment Status -->
+<div th:class="'status ' +
+    (${booking.paymentStatus == 'PAID'} ? 'paid' : 'pending')">
 
-                    <span th:text="${booking.paymentStatus}"></span>
+    <i class="fa-solid fa-credit-card"></i>
+    <span th:text="${booking.paymentStatus}"></span>
 
-                </div>
+</div>
 
-            </div>
+<!-- Booking Status -->
+<div th:class="'status ' +
+    (${booking.bookingStatus == 'CANCELLED'} ? 'cancelled' : 'active')">
+
+    <i class="fa-solid fa-calendar-check"></i>
+    <span th:text="${booking.bookingStatus}"></span>
+
+</div>
 
             <!-- Details -->
             <div class="details">

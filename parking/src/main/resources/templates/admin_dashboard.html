@@ -1,463 +1,829 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-<title>Admin Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Parking</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #081326;
+            --surface: rgba(15, 29, 52, 0.88);
+            --surface-light: rgba(30, 48, 77, 0.72);
+            --border: rgba(148, 163, 184, 0.20);
+            --text: #f8fafc;
+            --muted: #a9bdd7;
+            --blue: #38bdf8;
+            --blue-dark: #2563eb;
+            --green: #4ade80;
+            --red: #fb7185;
+            --radius: 18px;
+        }
 
-<style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+        body {
+            min-height: 100vh;
+            padding: 28px;
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.25), transparent 34%),
+                radial-gradient(circle at 100% 20%, rgba(14, 165, 233, 0.16), transparent 30%),
+                var(--bg);
+        }
 
-body{
-    font-family:'Segoe UI',sans-serif;
-    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
-    min-height:100vh;
-    color:white;
-    overflow-x:hidden;
-}
+        a {
+            color: inherit;
+        }
 
-/* Background Glow */
-body::before{
-    content:'';
-    position:fixed;
-    width:450px;
-    height:450px;
-    background:rgba(255,255,255,0.06);
-    border-radius:50%;
-    top:-150px;
-    right:-150px;
-    filter:blur(50px);
-    z-index:-1;
-}
+        .page {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
 
-body::after{
-    content:'';
-    position:fixed;
-    width:350px;
-    height:350px;
-    background:rgba(255,255,255,0.05);
-    border-radius:50%;
-    bottom:-120px;
-    left:-120px;
-    filter:blur(50px);
-    z-index:-1;
-}
+        /* Top navigation */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            padding: 16px 20px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: rgba(11, 24, 44, 0.82);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+        }
 
-/* Navbar */
-.navbar{
-    width:100%;
-    padding:20px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid rgba(255,255,255,0.1);
-}
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 750;
+            letter-spacing: -0.3px;
+        }
 
-.logo{
-    font-size:28px;
-    font-weight:bold;
-}
+        .brand-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 13px;
+            color: #fff;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            box-shadow: 0 7px 18px rgba(37, 99, 235, 0.28);
+        }
 
-.admin-info{
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
+        .navbar-actions,
+        .bottom-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-.admin-info i{
-    font-size:28px;
-}
+        .nav-link,
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 42px;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            color: #eaf3ff;
+            background: rgba(148, 163, 184, 0.08);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 650;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
 
-/* Dashboard Container */
-.dashboard{
-    width:95%;
-    max-width:1300px;
-    margin:40px auto;
-}
+        .nav-link:hover,
+        .action-link:hover {
+            background: rgba(56, 189, 248, 0.13);
+            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-1px);
+        }
 
-/* Heading */
-.heading{
-    margin-bottom:30px;
-}
+        /* Page heading */
+        .page-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
 
-.heading h1{
-    font-size:40px;
-    margin-bottom:10px;
-}
+        .page-heading h1 {
+            margin-bottom: 8px;
+            font-size: clamp(26px, 3vw, 36px);
+            font-weight: 750;
+            letter-spacing: -0.8px;
+        }
 
-.heading p{
-    color:#dbeafe;
-    font-size:16px;
-}
+        .page-heading p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
 
-/* Stats Cards */
-.stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-    margin-bottom:40px;
-}
+        .section-title {
+            margin: 32px 0 16px;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
 
-.card{
-    background:rgba(255,255,255,0.12);
-    backdrop-filter:blur(18px);
-    border:1px solid rgba(255,255,255,0.15);
-    border-radius:24px;
-    padding:28px;
-    transition:0.3s;
-    box-shadow:0 10px 25px rgba(0,0,0,0.25);
-}
+        /* Statistic cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
 
-.card:hover{
-    transform:translateY(-6px);
-}
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+        }
 
-.card-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-}
+        .stat-card,
+        .panel,
+        .chart-card {
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, rgba(19, 36, 62, 0.94), rgba(12, 27, 49, 0.94));
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+        }
 
-.card-top i{
-    font-size:34px;
-}
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            padding: 21px;
+        }
 
-.card h2{
-    font-size:36px;
-    margin-bottom:8px;
-}
+        .stat-card::after {
+            position: absolute;
+            right: -32px;
+            bottom: -44px;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.055);
+            content: "";
+            pointer-events: none;
+        }
 
-.card p{
-    color:#dbeafe;
-}
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 650;
+        }
 
-/* Colors */
-.blue{
-    background:linear-gradient(135deg,#3b82f6,#2563eb);
-}
+        .stat-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            place-items: center;
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            border-radius: 13px;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.10);
+            font-size: 17px;
+        }
 
-.green{
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-}
+        .stat-value {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(25px, 2.3vw, 32px);
+            font-weight: 750;
+            letter-spacing: -0.6px;
+            overflow-wrap: anywhere;
+        }
 
-.orange{
-    background:linear-gradient(135deg,#f59e0b,#d97706);
-}
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
 
-.red{
-    background:linear-gradient(135deg,#ef4444,#dc2626);
-}
+        .chart-card {
+            padding: 22px;
+        }
 
-/* Table Section */
-.table-section{
-    background:rgba(255,255,255,0.12);
-    backdrop-filter:blur(18px);
-    border-radius:28px;
-    padding:30px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.25);
-}
+        .chart-card h3 {
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 700;
+        }
 
-.table-title{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:25px;
-}
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+        }
 
-.table-title h2{
-    font-size:28px;
-}
+        /* Parking slots panel and table */
+        .panel {
+            margin-top: 26px;
+            padding: 22px;
+        }
 
-/* Table */
-table{
-    width:100%;
-    border-collapse:collapse;
-    overflow:hidden;
-    border-radius:18px;
-}
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
 
-table thead{
-    background:rgba(255,255,255,0.15);
-}
+        .panel-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
 
-table th{
-    padding:16px;
-    text-align:left;
-    color:#fff;
-}
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            -webkit-overflow-scrolling: touch;
+        }
 
-table td{
-    padding:16px;
-    background:rgba(255,255,255,0.06);
-    border-bottom:1px solid rgba(255,255,255,0.08);
-}
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
 
-table tr:hover td{
-    background:rgba(255,255,255,0.1);
-}
+        th,
+        td {
+            padding: 15px 17px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+            text-align: left;
+            font-size: 14px;
+        }
 
-/* Status */
-.status{
-    padding:7px 14px;
-    border-radius:20px;
-    font-size:13px;
-    font-weight:bold;
-}
+        th {
+            color: #bcd0e8;
+            background: rgba(148, 163, 184, 0.08);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
 
-.available{
-    background:#22c55e;
-    color:white;
-}
+        td {
+            color: #e6eef9;
+        }
 
-.occupied{
-    background:#ef4444;
-    color:white;
-}
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
 
-/* Buttons */
-.action-btn{
-    padding:10px 18px;
-    border:none;
-    border-radius:14px;
-    color:white;
-    cursor:pointer;
-    font-weight:bold;
-    transition:0.3s;
-}
+        tbody tr {
+            transition: background 0.15s ease;
+        }
 
-.edit-btn{
-    background:linear-gradient(135deg,#3b82f6,#2563eb);
-}
+        tbody tr:hover {
+            background: rgba(56, 189, 248, 0.045);
+        }
 
-.delete-btn{
-    background:linear-gradient(135deg,#ef4444,#dc2626);
-}
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 10px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
 
-.action-btn:hover{
-    transform:scale(1.05);
-}
+        .available {
+            color: #86efac;
+            border-color: rgba(74, 222, 128, 0.20);
+            background: rgba(34, 197, 94, 0.10);
+        }
 
-/* Bottom Buttons */
-.bottom-actions{
-    margin-top:35px;
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-}
+        .occupied {
+            color: #fda4af;
+            border-color: rgba(251, 113, 133, 0.20);
+            background: rgba(244, 63, 94, 0.10);
+        }
 
-.bottom-actions a{
-    text-decoration:none;
-    color:white;
-    padding:14px 24px;
-    border-radius:18px;
-    font-weight:bold;
-    transition:0.3s;
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
+        .table-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin: 2px;
+            padding: 8px 11px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: #eaf3ff;
+            background: rgba(148, 163, 184, 0.09);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 650;
+            white-space: nowrap;
+            transition: background 0.2s ease;
+        }
 
-.add-btn{
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-}
+        .table-action:hover {
+            background: rgba(56, 189, 248, 0.14);
+        }
 
-.logout-btn{
-    background:linear-gradient(135deg,#ef4444,#dc2626);
-}
+        .delete-action {
+            color: #fda4af;
+            border-color: rgba(251, 113, 133, 0.18);
+            background: rgba(244, 63, 94, 0.08);
+        }
 
-.bottom-actions a:hover{
-    transform:translateY(-4px);
-}
+        .delete-action:hover {
+            background: rgba(244, 63, 94, 0.18);
+        }
 
-/* Responsive */
-@media(max-width:768px){
+        .empty-state {
+            padding: 28px;
+            color: var(--muted);
+            text-align: center;
+        }
 
-    .navbar{
-        flex-direction:column;
-        gap:15px;
-    }
+        .bottom-actions {
+            margin-top: 20px;
+        }
 
-    .heading h1{
-        font-size:30px;
-    }
+        .primary-action {
+            border-color: rgba(56, 189, 248, 0.30);
+            color: #fff;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+        }
 
-    table{
-        font-size:14px;
-    }
+        .primary-action:hover {
+            background: linear-gradient(135deg, #1d4ed8, #0369a1);
+        }
 
-    table th,
-    table td{
-        padding:10px;
-    }
-}
+        /* Responsive layout */
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
 
-</style>
+            .analytics-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 16px;
+            }
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .chart-container {
+                height: 270px;
+            }
+
+            .panel,
+            .chart-card {
+                padding: 17px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .navbar {
+                align-items: flex-start;
+                margin-bottom: 24px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .navbar-actions {
+                width: 100%;
+            }
+
+            .nav-link {
+                flex: 1;
+                padding: 10px 9px;
+                font-size: 13px;
+            }
+
+            .page-heading {
+                margin-bottom: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .section-title {
+                margin-top: 26px;
+                font-size: 19px;
+            }
+
+            .stats-grid,
+            .analytics-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-top {
+                margin-bottom: 12px;
+            }
+
+            .chart-container {
+                height: 250px;
+            }
+
+            .panel,
+            .chart-card {
+                padding: 15px;
+            }
+
+            .panel-header h2 {
+                font-size: 18px;
+            }
+
+            .bottom-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .bottom-actions .action-link {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
+<div class="page">
 
-<!-- Navbar -->
-<div class="navbar">
-
-    <div class="logo">
-        🚗 Smart Parking Admin
-    </div>
-
-    <div class="admin-info">
-        <i class="fa-solid fa-user-shield"></i>
-        <span>Administrator</span>
-    </div>
-
-</div>
-
-<!-- Dashboard -->
-<div class="dashboard">
-
-    <!-- Heading -->
-    <div class="heading">
-        <h1>Dashboard Overview</h1>
-        <p>Manage parking slots, monitor bookings, and track system activity.</p>
-    </div>
-
-    <!-- Stats -->
-    <div class="stats">
-
-        <div class="card blue">
-            <div class="card-top">
-                <h3>Total Slots</h3>
-                <h2 th:text="${totalSlots}"></h2>
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brand-icon">
                 <i class="fa-solid fa-square-parking"></i>
-            </div>
-
-            <h2 th:text="${totalSlots}">20</h2>
-            <p>Total parking slots available</p>
+            </span>
+            <span>Smart Parking Admin</span>
         </div>
 
-        <div class="card green">
-            <div class="card-top">
-                <h3>Available</h3>
-                <h2 th:text="${availableSlots}"></h2>
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
+        <div class="navbar-actions">
+            <a class="nav-link" th:href="@{/admin/dashboard}">
+                <i class="fa-solid fa-gauge-high"></i> Dashboard
+            </a>
 
-            <h2 th:text="${availableSlots}">12</h2>
-            <p>Slots currently available</p>
+            <a class="nav-link" th:href="@{/logout}">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <header class="page-heading">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Monitor parking slots, bookings, and revenue.</p>
+        </div>
+    </header>
+
+    <!-- Parking overview -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Slots</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-square-parking"></i>
+                </span>
+            </div>
+            <div class="stat-value" th:text="${totalSlots}">0</div>
         </div>
 
-        <div class="card red">
-            <div class="card-top">
-                <h3>Occupied</h3>
-                <h2 th:text="${occupiedSlots}"></h2>
-                <i class="fa-solid fa-car"></i>
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Available Slots</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </span>
             </div>
-
-            <h2 th:text="${occupiedSlots}">8</h2>
-            <p>Slots currently occupied</p>
+            <div class="stat-value" th:text="${availableSlots}">0</div>
         </div>
 
-        <div class="card orange">
-            <div class="card-top">
-                <h3>Revenue</h3>
-                <h2>₹ <span th:text="${revenue}"></span></h2>
-                <i class="fa-solid fa-indian-rupee-sign"></i>
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Occupied Slots</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-car"></i>
+                </span>
             </div>
-
-            <h2>₹ <span th:text="${revenue}">2500</span></h2>
-            <p>Total earnings</p>
+            <div class="stat-value" th:text="${occupiedSlots}">0</div>
         </div>
 
-    </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Revenue</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </span>
+            </div>
+            <div class="stat-value">
+                ₹<span th:text="${revenue}">0</span>
+            </div>
+        </div>
 
-    <!-- Table -->
-    <div class="table-section">
+    </section>
 
-        <div class="table-title">
+    <!-- Booking analytics -->
+    <h2 class="section-title">Booking Analytics</h2>
+
+    <section class="analytics-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Bookings</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-ticket"></i>
+                </span>
+            </div>
+            <div class="stat-value" th:text="${totalBookings}">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Active Bookings</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </span>
+            </div>
+            <div class="stat-value" th:text="${activeBookings}">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Cancelled Bookings</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                </span>
+            </div>
+            <div class="stat-value" th:text="${cancelledBookings}">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Today's Bookings</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </span>
+            </div>
+            <div class="stat-value" th:text="${todayBookings}">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>This Month</span>
+                <span class="stat-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </span>
+            </div>
+            <div class="stat-value" th:text="${thisMonthBookings}">0</div>
+        </div>
+
+    </section>
+
+    <!-- Booking charts -->
+    <h2 class="section-title">Booking Trends</h2>
+
+    <section class="charts-grid">
+
+        <div class="chart-card">
+            <h3>Bookings — Last 7 Days</h3>
+            <div class="chart-container">
+                <canvas id="dailyBookingsChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Bookings — Last 6 Months</h3>
+            <div class="chart-container">
+                <canvas id="monthlyBookingsChart"></canvas>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Parking slots -->
+    <section class="panel">
+
+        <div class="panel-header">
             <h2>Parking Slots</h2>
         </div>
 
-        <table>
-
-            <thead>
+        <div class="table-wrap">
+            <table>
+                <thead>
                 <tr>
-                    <th>Slot No</th>
-                    <th>Location</th>
+                    <th>ID</th>
+                    <th>Slot Number</th>
                     <th>Status</th>
-                    <th>Vehicle</th>
                     <th>Actions</th>
                 </tr>
-            </thead>
+                </thead>
 
-            <tbody>
-
+                <tbody>
                 <tr th:each="slot : ${slots}">
-
-                    <td th:text="${slot.slotNumber}"></td>
-
-                    <td th:text="${slot.location}"></td>
+                    <td th:text="${slot.id}">1</td>
+                    <td th:text="${slot.slotNumber}">A1</td>
 
                     <td>
-                        <span th:class="'status ' + 
-                            (${slot.available} ? 'available' : 'occupied')">
-
-                            <span th:text="${slot.available ? 'Available' : 'Occupied'}"></span>
-
+                        <span class="status"
+                              th:classappend="${slot.available} ? ' available' : ' occupied'"
+                              th:text="${slot.available} ? 'Available' : 'Occupied'">
+                            Available
                         </span>
                     </td>
 
-                    <td th:text="${slot.vehicleNumber} ?: '---'"></td>
-
                     <td>
-
-                        <a th:href="@{/admin/edit/{id}(id=${slot.id})}">
-                            <button class="action-btn edit-btn">
-                                Edit
-                            </button>
+                        <a class="table-action"
+                           th:href="@{/admin/edit/{id}(id=${slot.id})}">
+                            <i class="fa-solid fa-pen"></i> Edit
                         </a>
 
-                        <a th:href="@{/admin/delete/{id}(id=${slot.id})}">
-                            <button class="action-btn delete-btn">
-                                Delete
-                            </button>
+                        <a class="table-action delete-action"
+                           th:href="@{/admin/delete/{id}(id=${slot.id})}"
+                           onclick="return confirm('Are you sure you want to delete this slot?');">
+                            <i class="fa-solid fa-trash"></i> Delete
                         </a>
-
                     </td>
-
                 </tr>
 
-            </tbody>
+                <tr th:if="${#lists.isEmpty(slots)}">
+                    <td colspan="4" class="empty-state">
+                        No parking slots found.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
-        </table>
+        <div class="bottom-actions">
+            <a class="action-link primary-action" th:href="@{/admin/add}">
+                <i class="fa-solid fa-plus"></i> Add Slot
+            </a>
 
-    </div>
+            <a class="action-link" th:href="@{/admin/bookings}">
+                <i class="fa-solid fa-calendar-check"></i> View Bookings
+            </a>
 
-    <!-- Bottom Buttons -->
-    <div class="bottom-actions">
+            <a class="action-link" th:href="@{/admin/users}">
+                <i class="fa-solid fa-users"></i> Manage Users
+            </a>
+        </div>
 
-        <a href="/admin/add" class="add-btn">
-            <i class="fa-solid fa-plus"></i>
-            Add Slot
-        </a>
-
-        <a href="/logout" class="logout-btn">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Logout
-        </a>
-
-    </div>
+    </section>
 
 </div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline="javascript">
+    const dailyLabels = /*[[${dailyLabels}]]*/ [];
+    const dailyValues = /*[[${dailyValues}]]*/ [];
+
+    const monthlyLabels = /*[[${monthlyLabels}]]*/ [];
+    const monthlyValues = /*[[${monthlyValues}]]*/ [];
+
+    const dailyCanvas = document.getElementById("dailyBookingsChart");
+    const monthlyCanvas = document.getElementById("monthlyBookingsChart");
+
+    if (typeof Chart !== "undefined" && dailyCanvas && monthlyCanvas) {
+
+        new Chart(dailyCanvas, {
+            type: "bar",
+            data: {
+                labels: dailyLabels,
+                datasets: [{
+                    label: "Bookings",
+                    data: dailyValues,
+                    backgroundColor: "rgba(56, 189, 248, 0.78)",
+                    borderColor: "#38bdf8",
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: "#eaf3ff" }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: "#bcd0e8" },
+                        grid: { color: "rgba(148, 163, 184, 0.10)" }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                            color: "#bcd0e8"
+                        },
+                        grid: { color: "rgba(148, 163, 184, 0.10)" }
+                    }
+                }
+            }
+        });
+
+        new Chart(monthlyCanvas, {
+            type: "line",
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: "Bookings",
+                    data: monthlyValues,
+                    borderColor: "#facc15",
+                    backgroundColor: "rgba(250, 204, 21, 0.12)",
+                    pointBackgroundColor: "#facc15",
+                    pointBorderColor: "#facc15",
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: "#eaf3ff" }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: "#bcd0e8" },
+                        grid: { color: "rgba(148, 163, 184, 0.10)" }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                            color: "#bcd0e8"
+                        },
+                        grid: { color: "rgba(148, 163, 184, 0.10)" }
+                    }
+                }
+            }
+        });
+    }
+</script>
 
 </body>
 </html>

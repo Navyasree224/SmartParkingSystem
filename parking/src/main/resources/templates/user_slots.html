@@ -1,433 +1,703 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-<title>Smart Parking Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking | Dashboard</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --background: #081326;
+            --surface: #10213c;
+            --surface-light: #172d4d;
+            --border: rgba(148, 163, 184, 0.2);
+            --text: #f8fafc;
+            --muted: #a9bdd7;
+            --blue: #38bdf8;
+            --green: #4ade80;
+            --red: #fb7185;
+        }
 
-<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+        body {
+            min-height: 100vh;
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.25), transparent 35%),
+                radial-gradient(circle at 100% 15%, rgba(14, 165, 233, 0.15), transparent 30%),
+                var(--background);
+        }
 
-body{
-    font-family:'Segoe UI',sans-serif;
-    background: linear-gradient(-45deg,
-        #0f172a,
-        #1e293b,
-        #2563eb,
-        #0ea5e9);
+        a {
+            color: inherit;
+        }
 
-    background-size:400% 400%;
-    animation:gradientBG 10s ease infinite;
-    min-height:100vh;
-    color:white;
-}
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 16px 5%;
+            border-bottom: 1px solid var(--border);
+            background: rgba(8, 19, 38, 0.94);
+            backdrop-filter: blur(16px);
+        }
 
-/* Animated Background */
-@keyframes gradientBG{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 750;
+            letter-spacing: -0.4px;
+            white-space: nowrap;
+        }
 
-/* Navbar */
-.navbar{
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 40px;
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(10px);
-    box-shadow:0 4px 20px rgba(0,0,0,0.3);
-}
+        .logo-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 13px;
+            color: white;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+        }
 
-.logo{
-    font-size:28px;
-    font-weight:bold;
-}
+        .menu {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
 
-.menu a{
-    color:white;
-    text-decoration:none;
-    margin-left:20px;
-    font-size:16px;
-    transition:0.3s;
-}
+        .menu a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 14px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: #dce9fa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
 
-.menu a:hover{
-    color:#22c55e;
-}
+        .menu a:hover,
+        .menu a.active {
+            border-color: rgba(56, 189, 248, 0.24);
+            background: rgba(56, 189, 248, 0.12);
+            color: white;
+        }
 
-/* Heading */
-.heading{
-    text-align:center;
-    margin-top:30px;
-}
+        .page {
+            width: min(1440px, 100%);
+            margin: 0 auto;
+            padding: 34px 28px 0;
+        }
 
-.heading h1{
-    font-size:40px;
-    margin-bottom:10px;
-}
+        .heading {
+            margin: 12px 0 28px;
+            text-align: center;
+        }
 
-.heading p{
-    color:#dbeafe;
-}
+        .heading h1 {
+            margin-bottom: 10px;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 750;
+            letter-spacing: -0.8px;
+        }
 
-/* Stats */
-.stats{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:20px;
-    margin:30px;
-}
+        .heading p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.6;
+        }
 
-.stat-card{
-    width:220px;
-    padding:20px;
-    border-radius:20px;
-    text-align:center;
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
 
-    background:rgba(255,255,255,0.12);
-    backdrop-filter:blur(10px);
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
 
-    box-shadow:0 8px 32px rgba(0,0,0,0.2);
-}
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+        }
 
-.stat-card h2{
-    font-size:32px;
-    margin-bottom:10px;
-}
+        .total-stat {
+            background: linear-gradient(135deg, #1d4ed8, #0369a1);
+        }
 
-/* Search */
-.search-box{
-    text-align:center;
-    margin-bottom:30px;
-}
+        .available-stat {
+            background: linear-gradient(135deg, #047857, #059669);
+        }
 
-.search-box input{
-    width:320px;
-    padding:14px;
-    border:none;
-    border-radius:30px;
-    outline:none;
-    font-size:15px;
-}
+        .occupied-stat {
+            background: linear-gradient(135deg, #be123c, #dc2626);
+        }
 
-/* Slot Grid */
-.container{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:25px;
-    padding:20px;
-}
+        .stat-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
 
-/* Slot Cards */
-.card{
-    width:260px;
-    padding:25px;
-    border-radius:25px;
-    text-align:center;
+        .stat-heading h3 {
+            font-size: 15px;
+            font-weight: 650;
+        }
 
-    background:rgba(255,255,255,0.12);
-    backdrop-filter:blur(15px);
+        .stat-heading i {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.15);
+            font-size: 20px;
+        }
 
-    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+        .stat-card h2 {
+            margin-bottom: 8px;
+            font-size: clamp(30px, 3vw, 38px);
+            font-weight: 750;
+        }
 
-    transition:0.4s;
-    animation:fadeIn 0.7s ease;
-}
+        .stat-card p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            line-height: 1.5;
+        }
 
-.card:hover{
-    transform:translateY(-10px) scale(1.03);
-}
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 760px;
+            margin: 0 auto 26px;
+        }
 
-.available{
-    border:2px solid #22c55e;
-}
+        .search-box {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            gap: 12px;
+            min-width: 0;
+            padding: 0 18px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(23, 45, 77, 0.82);
+            color: var(--muted);
+        }
 
-.occupied{
-    border:2px solid #ef4444;
-}
+        .search-box:focus-within {
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
 
-/* Card Icon */
-.icon{
-    font-size:55px;
-    margin-bottom:15px;
-}
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            height: 50px;
+            border: none;
+            outline: none;
+            color: var(--text);
+            background: transparent;
+            font: inherit;
+            font-size: 14px;
+        }
 
-/* Slot Number */
-.slot-number{
-    font-size:28px;
-    font-weight:bold;
-    margin-bottom:10px;
-}
+        .search-box input::placeholder {
+            color: #9fb2cc;
+        }
 
-/* Status */
-.status{
-    font-size:18px;
-    margin-bottom:10px;
-}
+        .search-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 50px;
+            padding: 0 20px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 14px;
+            color: white;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
 
-/* Vehicle */
-.vehicle{
-    margin-bottom:15px;
-    color:#f1f5f9;
-}
+        .search-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
 
-/* Buttons */
-button{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:30px;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-}
+        .slots-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 30px 0 16px;
+        }
 
-/* Book Button */
-.book-btn{
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-    color:white;
-}
+        .slots-heading h2 {
+            font-size: 21px;
+            font-weight: 700;
+        }
 
-.book-btn:hover{
-    transform:scale(1.05);
-}
+        .slots-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
 
-/* Cancel Button */
-.cancel-btn{
-    background:linear-gradient(135deg,#ef4444,#dc2626);
-    color:white;
-}
+        .container {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 18px;
+        }
 
-.cancel-btn:hover{
-    transform:scale(1.05);
-}
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            min-width: 0;
+            padding: 22px 18px;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 18px;
+            background: linear-gradient(150deg, rgba(23, 53, 91, 0.96), rgba(12, 31, 58, 0.96));
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+            text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            animation: fadeIn 0.45s ease both;
+        }
 
-/* Animation */
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+        }
 
-/* Footer */
-.footer{
-    text-align:center;
-    padding:30px;
-    color:#dbeafe;
-}
+        .icon {
+            display: grid;
+            width: 54px;
+            height: 54px;
+            place-items: center;
+            align-self: center;
+            margin-bottom: 15px;
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            border-radius: 15px;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.12);
+            font-size: 28px;
+        }
 
-/* Mobile */
-@media(max-width:768px){
+        .slot-number {
+            margin-bottom: 10px;
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: 0.2px;
+        }
 
-    .navbar{
-        flex-direction:column;
-        gap:15px;
-    }
+        .status {
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
 
-    .heading h1{
-        font-size:30px;
-    }
+        .card form {
+            width: 100%;
+        }
 
-    .search-box input{
-        width:90%;
-    }
+        .book-btn,
+        .cancel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 12px;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
 
-}
+        .book-btn {
+            border-color: rgba(56, 189, 248, 0.35);
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+        }
 
-</style>
+        .cancel-btn {
+            margin-top: 10px;
+            border-color: rgba(251, 113, 133, 0.25);
+            background: linear-gradient(135deg, #e11d48, #be123c);
+        }
+
+        .book-btn:hover,
+        .cancel-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 28px;
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: 42px;
+            padding: 22px 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            .menu {
+                width: 100%;
+                gap: 5px;
+            }
+
+            .menu a {
+                flex: 1;
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+
+            .page {
+                padding: 25px 18px 0;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                margin-bottom: 22px;
+            }
+
+            .stat-card {
+                padding: 19px;
+            }
+
+            .occupied-stat {
+                grid-column: 1 / -1;
+            }
+
+            .container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .card {
+                padding: 19px 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 20px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .page {
+                padding: 22px 12px 0;
+            }
+
+            .heading {
+                margin: 8px 0 22px;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+
+            .heading p {
+                font-size: 14px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                margin: 0 0 22px;
+            }
+
+            .occupied-stat {
+                grid-column: auto;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .search-row {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 22px;
+            }
+
+            .search-button {
+                width: 100%;
+            }
+
+            .slots-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-top: 24px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 0;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .footer {
+                margin-top: 30px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- Navbar -->
-<div class="navbar">
-
+<nav class="navbar">
     <div class="logo">
-        🚗 Smart Parking
+        <span class="logo-icon">
+            <i class="fa-solid fa-square-parking"></i>
+        </span>
+        <span>Smart Parking</span>
     </div>
 
     <div class="menu">
-        <a href="/user/slots">
+        <a class="active" th:href="@{/user/slots}">
             <i class="fa-solid fa-house"></i> Dashboard
         </a>
 
-        <a href="/user/history">
+        <a th:href="@{/user/profile}">
+            <i class="fa-solid fa-user"></i> My Profile
+        </a>
+
+        <a th:href="@{/user/history}">
             <i class="fa-solid fa-clock-rotate-left"></i> History
         </a>
 
-        <a href="/logout">
+        <a th:href="@{/logout}">
             <i class="fa-solid fa-right-from-bracket"></i> Logout
         </a>
     </div>
+</nav>
 
-</div>
+<main class="page">
 
-<!-- Heading -->
-<div class="heading">
+    <header class="heading">
+        <h1>Smart Parking Dashboard</h1>
+        <p>Book your parking slot easily and securely.</p>
+    </header>
 
-    <h1>Smart Parking Dashboard</h1>
+    <section class="stats">
 
-    <p>Book your parking slot easily & securely</p>
+        <div class="stat-card total-stat">
+            <div class="stat-heading">
+                <h3>Total Slots</h3>
+                <i class="fa-solid fa-square-parking"></i>
+            </div>
+            <h2 th:text="${totalSlots}">0</h2>
+            <p>Total parking slots</p>
+        </div>
 
-</div>
+        <div class="stat-card available-stat">
+            <div class="stat-heading">
+                <h3>Available</h3>
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 th:text="${availableSlots}">0</h2>
+            <p>Slots currently available</p>
+        </div>
 
-<!-- Stats -->
-<div class="stats">
+        <div class="stat-card occupied-stat">
+            <div class="stat-heading">
+                <h3>Occupied</h3>
+                <i class="fa-solid fa-car"></i>
+            </div>
+            <h2 th:text="${occupiedSlots}">0</h2>
+            <p>Slots currently occupied</p>
+        </div>
 
-    <div class="stat-card">
-        <h2 th:text="${slots.size()}"></h2>
-        <p>Total Slots</p>
-    </div>
+    </section>
 
-    <div class="stat-card">
-        <h2>
-            <span th:text="${#lists.size(slots.?[available])}"></span>
-        </h2>
-        <p>Available</p>
-    </div>
+    <section class="search-row">
+        <label class="search-box" for="searchInput">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search by slot number, e.g. A1"
+                   oninput="searchSlots()">
+        </label>
 
-    <div class="stat-card">
-        <h2>
-            <span th:text="${#lists.size(slots.?[!available])}"></span>
-        </h2>
-        <p>Occupied</p>
-    </div>
-
-</div>
-
-<!-- Search -->
-<div class="search-box">
-
-    <input type="text"
-           id="searchInput"
-           placeholder="🔍 Search Slot..."
-           onkeyup="searchSlots()">
-
-</div>
-
-<!-- Slots -->
-<div class="container" id="slotContainer">
-
-<div th:each="slot : ${slots}"
-     th:class="'card ' + (${slot.available} ? 'available' : 'occupied')">
-
-    <!-- Icon -->
-    <div class="icon">
-
-        <span th:if="${slot.available}">
-            🟢
-        </span>
-
-        <span th:if="${!slot.available}">
-            🔴
-        </span>
-
-    </div>
-
-    <!-- Slot Number -->
-    <div class="slot-number"
-         th:text="${slot.slotNumber}">
-    </div>
-
-    <!-- Status -->
-    <div class="status"
-         th:text="${slot.available ? 'Available' : 'Occupied'}">
-    </div>
-
-    <!-- Vehicle Number -->
-    <div class="vehicle"
-         th:if="${!slot.available}">
-
-         🚘 Vehicle:
-         <span th:text="${slot.vehicleNumber}"></span>
-
-    </div>
-
-    <!-- Book Button -->
-    <form th:if="${slot.available}"
-          th:action="@{/user/book/{id}(id=${slot.id})}"
-          method="get">
-
-        <button class="book-btn">
-            <i class="fa-solid fa-car"></i>
-            Book Now
+        <button class="search-button" type="button" onclick="searchSlots()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search
         </button>
+    </section>
 
-    </form>
+    <section>
+        <div class="slots-heading">
+            <h2>Parking Slots</h2>
+            <p>Select a slot to check availability and book.</p>
+        </div>
 
-    <!-- Cancel Button -->
-    <form th:if="${!slot.available}"
-          th:action="@{/user/cancel/{id}(id=${slot.id})}"
-          method="get">
+        <div class="container" id="slotContainer">
 
-        <button class="cancel-btn">
-            <i class="fa-solid fa-xmark"></i>
-            Cancel Booking
-        </button>
+            <div th:each="slot : ${slots}" class="card">
 
-    </form>
+                <div class="icon">
+                    <i class="fa-solid fa-square-parking"></i>
+                </div>
 
-</div>
+                <div class="slot-number" th:text="${slot.slotNumber}">
+                    A1
+                </div>
 
-</div>
+                <div class="status">
+                    Check date and time availability
+                </div>
 
-<!-- Footer -->
-<div class="footer">
+                <form th:action="@{/user/book/{id}(id=${slot.id})}"
+                      method="get">
+                    <button class="book-btn" type="submit">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Check Availability / Book
+                    </button>
+                </form>
 
-    © 2026 Smart Parking System |
-    Secure Parking Experience 🚗
+                <div th:each="booking : ${userBookings}">
+                    <form th:if="${booking.slotNumber == slot.slotNumber}"
+                          th:action="@{/user/cancel/{id}(id=${booking.id})}"
+                          method="post">
+                        <button class="cancel-btn" type="submit">
+                            <i class="fa-solid fa-xmark"></i>
+                            Cancel My Booking
+                        </button>
+                    </form>
+                </div>
 
-</div>
+            </div>
 
-<!-- Search Script -->
+            <div class="empty-state" th:if="${#lists.isEmpty(slots)}">
+                <i class="fa-solid fa-square-parking"></i>
+                <p>No parking slots are available right now.</p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 Smart Parking System · Secure Parking Experience
+</footer>
+
 <script>
+    function searchSlots() {
+        const input = document.getElementById("searchInput").value
+            .trim()
+            .toLowerCase();
 
-function searchSlots() {
+        const cards = document.querySelectorAll("#slotContainer .card");
 
-    let input =
-        document.getElementById("searchInput")
-        .value.toLowerCase();
+        cards.forEach(card => {
+            const slotNumber = card.querySelector(".slot-number")
+                .textContent
+                .trim()
+                .toLowerCase();
 
-    let cards =
-        document.querySelectorAll(".card");
-
-    cards.forEach(card => {
-
-        let slot =
-            card.querySelector(".slot-number")
-            .innerText.toLowerCase();
-
-        if(slot.includes(input)){
-            card.style.display = "block";
-        }
-        else{
-            card.style.display = "none";
-        }
-
-    });
-
-}
-
+            card.style.display = slotNumber.includes(input) ? "" : "none";
+        });
+    }
 </script>
 
 </body>
